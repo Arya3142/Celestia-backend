@@ -39,20 +39,6 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
             except ValueError:
                 return error_envelope("VALIDATION_ERROR", "Invalid Content-Length header.", 400, request_id)
 
-        elif request.method in {"POST", "PUT", "PATCH", "DELETE"}:
-            # Chunked requests have no Content-Length, so count bytes while reading.
-            body = bytearray()
-            async for chunk in request.stream():
-                body.extend(chunk)
-                if len(body) > self.settings.MAX_REQUEST_BODY_BYTES:
-                    return error_envelope(
-                        "PAYLOAD_TOO_LARGE",
-                        "Request payload exceeds the maximum allowed size.",
-                        413,
-                        request_id,
-                    )
-            request._body = bytes(body)
-
         response = await call_next(request)
         response.headers["X-Request-ID"] = request_id
         for header, value in build_security_headers(self.settings, request.url.path).items():

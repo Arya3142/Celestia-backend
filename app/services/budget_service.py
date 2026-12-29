@@ -41,17 +41,20 @@ def evaluate_budget_design(
     comms_id = design.get("comms_id")
     instrument_ids = design.get("instrument_ids") or []
 
-    if not all(isinstance(v, str) for v in (spacecraft_id, power_id, comms_id)):
-        raise ValidationDomainError("spacecraft_id, power_id and comms_id must be text values.")
+    # Type checks first: lists/dicts are unhashable and would crash the lookups below
+    for field, value in (("spacecraft_id", spacecraft_id), ("power_id", power_id), ("comms_id", comms_id)):
+        if not isinstance(value, str):
+            raise ValidationDomainError(f"'{field}' must be a string.")
     if not isinstance(instrument_ids, list) or not all(isinstance(i, str) for i in instrument_ids):
-        raise ValidationDomainError("instrument_ids must be a list of text values.")
+        raise ValidationDomainError("'instrument_ids' must be a list of strings.")
+
     if spacecraft_id not in sc_map:
         raise ValidationDomainError(f"Unknown spacecraft selection '{spacecraft_id}'.")
     if power_id not in pw_map:
         raise ValidationDomainError(f"Unknown power system selection '{power_id}'.")
     if comms_id not in cm_map:
         raise ValidationDomainError(f"Unknown communications system selection '{comms_id}'.")
-    if not isinstance(instrument_ids, list) or len(instrument_ids) == 0:
+    if len(instrument_ids) == 0:
         raise ValidationDomainError("Select at least one scientific instrument.")
     if len(set(instrument_ids)) != len(instrument_ids):
         raise ValidationDomainError("Duplicate instruments are not permitted.")

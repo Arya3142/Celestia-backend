@@ -22,4 +22,5 @@ def list_dwarf_planets(db: Session = Depends(get_db)) -> dict:
         source="NASA Science — Dwarf Planets",
         source_url="https://science.nasa.gov/dwarf-planets/",
         verification_status="verified",
+        data_type="verified_catalogue",
     )

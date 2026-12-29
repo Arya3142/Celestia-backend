@@ -45,6 +45,7 @@ def list_missions(
     meta = build_pagination_meta(
         source="NASA Missions Directory (Curated Catalogue)",
         source_url="https://www.nasa.gov/missions/",
+        data_type="verified_catalogue",
         catalogue_note=CATALOGUE_COMPLETENESS_NOTE,
         page=page,
         limit=limit,
@@ -70,5 +71,6 @@ def get_mission(
         source_url=mission["source_url"],
         last_updated=mission["last_verified_at"],
         verification_status=mission["verification_status"],
+        data_type="verified_catalogue",
         catalogue_note=CATALOGUE_COMPLETENESS_NOTE,
     )

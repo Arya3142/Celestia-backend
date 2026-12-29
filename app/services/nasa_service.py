@@ -179,6 +179,7 @@ class NasaService:
                 "source_url": payload["source_url"],
                 "last_updated": stored_at,
                 "verification_status": "cached",
+                "data_type": "cached_nasa_api",
                 "cached": True,
             }
 
@@ -266,6 +267,7 @@ class NasaService:
             "source_url": data["source_url"],
             "last_updated": stored_at,
             "verification_status": "live",
+            "data_type": "live_nasa_api",
             "cached": False,
         }
 
@@ -289,6 +291,7 @@ class NasaService:
                 "source_url": "https://images-api.nasa.gov/",
                 "last_updated": stored_at,
                 "verification_status": "cached",
+                "data_type": "cached_nasa_api",
                 "cached": True,
                 "page": page,
                 "limit": limit,
@@ -349,6 +352,7 @@ class NasaService:
             "source_url": "https://images-api.nasa.gov/",
             "last_updated": stored_at,
             "verification_status": "live",
+            "data_type": "live_nasa_api",
             "cached": False,
             "page": page,
             "limit": limit,
@@ -380,6 +384,7 @@ class NasaService:
                 "source_url": "https://api.nasa.gov/neo/rest/v1/feed",
                 "last_updated": stored_at,
                 "verification_status": "cached",
+                "data_type": "cached_nasa_api",
                 "cached": True,
             }
 
@@ -444,6 +449,7 @@ class NasaService:
             "source_url": "https://api.nasa.gov/neo/rest/v1/feed",
             "last_updated": stored_at,
             "verification_status": "live",
+            "data_type": "live_nasa_api",
             "cached": False,
         }
 
@@ -457,6 +463,7 @@ class NasaService:
                 "source_url": self.settings.NASA_EPIC_URL,
                 "last_updated": stored_at,
                 "verification_status": "cached",
+                "data_type": "cached_nasa_api",
                 "cached": True,
             }
 
@@ -493,6 +500,7 @@ class NasaService:
             "source_url": self.settings.NASA_EPIC_URL,
             "last_updated": stored_at,
             "verification_status": "live",
+            "data_type": "live_nasa_api",
             "cached": False,
         }
 
@@ -515,6 +523,7 @@ class NasaService:
                 "source_url": self.settings.NASA_EONET_URL,
                 "last_updated": stored_at,
                 "verification_status": "cached",
+                "data_type": "cached_nasa_api",
                 "cached": True,
             }
 
@@ -569,6 +578,7 @@ class NasaService:
             "source_url": self.settings.NASA_EONET_URL,
             "last_updated": stored_at,
             "verification_status": "live",
+            "data_type": "live_nasa_api",
             "cached": False,
         }
 
@@ -603,6 +613,7 @@ class NasaService:
                 "source_url": endpoint_url,
                 "last_updated": stored_at,
                 "verification_status": "cached",
+                "data_type": "cached_nasa_api",
                 "cached": True,
             }
 
@@ -652,5 +663,6 @@ class NasaService:
             "source_url": endpoint_url,
             "last_updated": stored_at,
             "verification_status": "live",
+            "data_type": "live_nasa_api",
             "cached": False,
         }

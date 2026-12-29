@@ -19,13 +19,14 @@ from app.api import (
     nasa,
     planets,
     results,
+    sessions,
     simulations,
 )
 from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
-from app.core.security import SESSION_HEADER_NAME
 from app.database.connection import dispose_db, init_db
+from app.middleware.body_limit import BodyLimitMiddleware
 from app.middleware.rate_limit import RateLimitMiddleware
 from app.middleware.request_id import RequestContextMiddleware
 from app.services.nasa_service import NasaService
@@ -70,29 +71,42 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.nasa_service = NasaService(settings)
 
-    # Trusted host protection
+    # Middleware executes LIFO (last added runs first):
+    # RequestContext -> CORS -> RateLimit -> TrustedHost -> Router
+    # Placing CORS outside RateLimit ensures preflight OPTIONS short-circuits
+    # cleanly and 429 error responses still include CORS headers for allowed origins.
+    app.add_middleware(BodyLimitMiddleware, max_bytes=settings.MAX_REQUEST_BODY_BYTES)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.trusted_hosts)
-
-    # Rate limiting and request context/security headers
     app.add_middleware(RateLimitMiddleware, settings=settings)
-    app.add_middleware(RequestContextMiddleware, settings=settings)
 
-    # Strict CORS allowlist (never wildcard in production).
-    # Added last so it is outermost and also covers 413/429 responses.
+    # Credentialed CORS strictly paired with explicit non-wildcard FRONTEND_ORIGINS
+    # to support persistent HttpOnly guest session cookies.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_credentials=False,
-        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
-        allow_headers=["Content-Type", "Accept", "X-Request-ID", SESSION_HEADER_NAME],
-        expose_headers=["X-Request-ID", "X-RateLimit-Limit", "X-RateLimit-Remaining", SESSION_HEADER_NAME],
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=[
+            "Content-Type",
+            "Authorization",
+            "Accept",
+            "X-Request-ID",
+        ],
+        expose_headers=[
+            "X-Request-ID",
+            "X-RateLimit-Limit",
+            "X-RateLimit-Remaining",
+        ],
         max_age=600,
     )
 
+    app.add_middleware(RequestContextMiddleware, settings=settings)
+
     register_exception_handlers(app)
 
-    # Exact API contract routes
+    # Exact API contract routes (+ persistent guest session endpoints)
     app.include_router(health.router, prefix="/api")
+    app.include_router(sessions.router, prefix="/api")
     app.include_router(planets.router, prefix="/api")
     app.include_router(dwarf_planets.router, prefix="/api")
     app.include_router(missions.router, prefix="/api")

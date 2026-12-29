@@ -3,27 +3,50 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+SupportedDestination = Literal[
+    "mercury",
+    "venus",
+    "earth",
+    "mars",
+    "jupiter",
+    "saturn",
+    "uranus",
+    "neptune",
+    "ceres",
+    "pluto",
+    "haumea",
+    "makemake",
+    "eris",
+    "moon",
+]
+
+SUPPORTED_DESTINATIONS: tuple[str, ...] = (
+    "mercury",
+    "venus",
+    "earth",
+    "mars",
+    "jupiter",
+    "saturn",
+    "uranus",
+    "neptune",
+    "ceres",
+    "pluto",
+    "haumea",
+    "makemake",
+    "eris",
+    "moon",
+)
 
 
 class SimulationCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    mission_name: str = Field(min_length=2, max_length=120)
-    destination: Literal[
-        "moon",
-        "mercury",
-        "venus",
-        "mars",
-        "ceres",
-        "jupiter",
-        "saturn",
-        "uranus",
-        "neptune",
-        "pluto",
-    ]
+    mission_name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=120)]
+    destination: SupportedDestination
     scientific_objectives: list[str] = Field(min_length=1, max_length=5)
     spacecraft: Literal["small-orbiter", "flagship-orbiter", "surface-rover", "deep-space-probe"]
     instruments: list[str] = Field(min_length=1, max_length=5)
@@ -59,5 +82,6 @@ class SimulationResponse(BaseModel):
     resource_summary: dict[str, Any]
     events: list[SimulationEventSchema]
     recommendations: list[str]
+    data_type: str = "fictional_educational_model"
     educational_disclaimer: str
     created_at: datetime

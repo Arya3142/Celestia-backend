@@ -58,5 +58,8 @@ class GameAttemptResponse(BaseModel):
     server_score: int
     max_possible_score: int
     passed: bool
+    attempt_status: Literal["passed", "needs_retry"]
+    explanation: str
+    data_type: str = "educational_abstraction"
     evaluation: dict[str, Any]
     created_at: datetime

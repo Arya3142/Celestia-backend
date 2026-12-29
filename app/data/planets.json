@@ -24,7 +24,7 @@
       "Experiences extreme temperature swings because its exosphere cannot retain heat.",
       "Studied closely by Mariner 10 and MESSENGER; BepiColombo is en route."
     ],
-    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/mercury-messenger-globe-pia15162-1920x1200-1.jpg",
+    "image_url": "https://images-assets.nasa.gov/image/PIA15162/PIA15162~medium.jpg",
     "source_name": "NASA NSSDCA Planetary Fact Sheet (Metric)",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
     "verification_status": "verified",
@@ -52,10 +52,10 @@
     "description": "Similar in size and mass to Earth, Venus is shrouded in thick clouds that drive a runaway greenhouse effect and make it the hottest planet.",
     "key_facts": [
       "Rotates backward (retrograde) relative to most other planets.",
-      "Surface temperatures average around 464 C — hotter than Mercury.",
+      "Surface temperatures average around 464 C \u2014 hotter than Mercury.",
       "Mapped in radar detail by NASA's Magellan orbiter."
     ],
-    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/venus-mariner-10-pia23791-1920x1200-1.jpg",
+    "image_url": "https://images-assets.nasa.gov/image/PIA23791/PIA23791~small.jpg",
     "source_name": "NASA NSSDCA Planetary Fact Sheet (Metric)",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
     "verification_status": "verified",
@@ -86,7 +86,7 @@
       "Protected from much of the solar wind by a global magnetic field.",
       "Continuously monitored by NASA Earth-observing satellites and DSCOVR EPIC."
     ],
-    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/blue-marble-nasa-1920x1200-1.jpg",
+    "image_url": "https://images-assets.nasa.gov/image/PIA18033/PIA18033~medium.jpg",
     "source_name": "NASA NSSDCA Planetary Fact Sheet (Metric)",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
     "verification_status": "verified",
@@ -117,7 +117,7 @@
       "Hosts two small moons: Phobos and Deimos.",
       "Currently explored by NASA's Curiosity and Perseverance rovers and orbiters."
     ],
-    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/mars-globe-valles-marineris-enhanced-1920x1200-1.jpg",
+    "image_url": "https://images-assets.nasa.gov/image/PIA04591/PIA04591~thumb.jpg",
     "source_name": "NASA NSSDCA Planetary Fact Sheet (Metric)",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
     "verification_status": "verified",
@@ -148,7 +148,7 @@
       "Has a faint ring system discovered by Voyager 1.",
       "Currently studied by NASA's Juno orbiter; Europa Clipper is exploring its icy moon Europa."
     ],
-    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/jupiter-marble-pia22946-1920x1200-1.jpg",
+    "image_url": "https://images-assets.nasa.gov/image/PIA22946/PIA22946~medium.jpg",
     "source_name": "NASA NSSDCA Planetary Fact Sheet (Metric)",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
     "verification_status": "verified",
@@ -179,7 +179,7 @@
       "Studied in depth for 13 years by the NASA/ESA/ASI Cassini-Huygens mission.",
       "Its largest moon, Titan, possesses a dense nitrogen atmosphere and liquid methane lakes."
     ],
-    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/saturn-farewell-pia21345-1920x1200-1.jpg",
+    "image_url": "https://images-assets.nasa.gov/image/PIA21345/PIA21345~medium.jpg",
     "source_name": "NASA NSSDCA Planetary Fact Sheet (Metric)",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
     "verification_status": "verified",
@@ -210,7 +210,7 @@
       "Has a faint system of 13 known narrow rings.",
       "Its interior holds a hot, dense fluid of water, methane, and ammonia ices."
     ],
-    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/uranus-pia18182-1920x1200-1.jpg",
+    "image_url": "https://images-assets.nasa.gov/image/PIA18182/PIA18182~medium.jpg",
     "source_name": "NASA NSSDCA Planetary Fact Sheet (Metric)",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
     "verification_status": "verified",
@@ -241,7 +241,7 @@
       "Visited once by NASA's Voyager 2 in August 1989.",
       "Its largest moon, Triton, orbits in a retrograde direction and erupts nitrogen geysers."
     ],
-    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/neptune-pia01492-1920x1200-1.jpg",
+    "image_url": "https://images-assets.nasa.gov/image/PIA01492/PIA01492~medium.jpg",
     "source_name": "NASA NSSDCA Planetary Fact Sheet (Metric)",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
     "verification_status": "verified",

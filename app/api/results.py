@@ -5,6 +5,7 @@ from __future__ import annotations
 import uuid
 
 from fastapi import APIRouter, Depends, Path, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.api.deps import require_guest_session
@@ -95,7 +96,15 @@ def create_result(
             },
         )
 
-    saved = repo.save_result(record)
+    try:
+        saved = repo.save_result(record)
+    except IntegrityError:
+        # A concurrent request saved the same source record first; return that one
+        db.rollback()
+        lookup = repo.get_result_by_attempt if payload.result_type == "game" else repo.get_result_by_simulation
+        saved = lookup(payload.source_record_id)
+        if saved is None:
+            raise
     return success_response(
         ResultResponse.model_validate(saved).model_dump(mode="json"),
         source="Celestia Results Store",

@@ -1,4 +1,4 @@
-"""Rule-based educational mission simulation engine (non-trajectory abstraction)."""
+"""Rule-based educational mission simulation engine (all 8 planets, 5 dwarf planets, and Moon)."""
 
 from __future__ import annotations
 
@@ -16,17 +16,22 @@ EDUCATIONAL_DISCLAIMER = (
     "It does not compute real spacecraft trajectories, launch windows, or orbital mechanics."
 )
 
-_DESTINATION_PROFILES: dict[str, dict[str, Any]] = {
-    "moon": {"distance_au": 1.0, "radiation": "moderate", "outer": False, "base_difficulty": 10},
-    "mercury": {"distance_au": 0.39, "radiation": "high", "outer": False, "base_difficulty": 25},
-    "venus": {"distance_au": 0.72, "radiation": "moderate", "outer": False, "base_difficulty": 22},
-    "mars": {"distance_au": 1.52, "radiation": "moderate", "outer": False, "base_difficulty": 18},
-    "ceres": {"distance_au": 2.77, "radiation": "moderate", "outer": False, "base_difficulty": 24},
-    "jupiter": {"distance_au": 5.2, "radiation": "extreme", "outer": True, "base_difficulty": 35},
-    "saturn": {"distance_au": 9.58, "radiation": "high", "outer": True, "base_difficulty": 38},
-    "uranus": {"distance_au": 19.2, "radiation": "high", "outer": True, "base_difficulty": 44},
-    "neptune": {"distance_au": 30.05, "radiation": "high", "outer": True, "base_difficulty": 48},
-    "pluto": {"distance_au": 39.48, "radiation": "moderate", "outer": True, "base_difficulty": 50},
+# Verified mean solar distances (AU) from NASA NSSDCA Planetary Fact Sheet & NASA Science Dwarf Planets
+DESTINATION_PROFILES: dict[str, dict[str, Any]] = {
+    "moon": {"label": "Moon", "kind": "moon", "distance_au": 1.0, "radiation": "moderate", "outer": False, "surface_rover_ok": True, "source_url": "https://science.nasa.gov/moon/"},
+    "mercury": {"label": "Mercury", "kind": "planet", "distance_au": 0.387, "radiation": "high", "outer": False, "surface_rover_ok": False, "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"},
+    "venus": {"label": "Venus", "kind": "planet", "distance_au": 0.723, "radiation": "moderate", "outer": False, "surface_rover_ok": False, "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"},
+    "earth": {"label": "Earth", "kind": "planet", "distance_au": 1.0, "radiation": "low", "outer": False, "surface_rover_ok": True, "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"},
+    "mars": {"label": "Mars", "kind": "planet", "distance_au": 1.524, "radiation": "moderate", "outer": False, "surface_rover_ok": True, "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"},
+    "jupiter": {"label": "Jupiter", "kind": "planet", "distance_au": 5.204, "radiation": "extreme", "outer": True, "surface_rover_ok": False, "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"},
+    "saturn": {"label": "Saturn", "kind": "planet", "distance_au": 9.582, "radiation": "high", "outer": True, "surface_rover_ok": False, "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"},
+    "uranus": {"label": "Uranus", "kind": "planet", "distance_au": 19.2, "radiation": "high", "outer": True, "surface_rover_ok": False, "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"},
+    "neptune": {"label": "Neptune", "kind": "planet", "distance_au": 30.05, "radiation": "high", "outer": True, "surface_rover_ok": False, "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"},
+    "ceres": {"label": "Ceres", "kind": "dwarf_planet", "distance_au": 2.77, "radiation": "moderate", "outer": False, "surface_rover_ok": True, "source_url": "https://science.nasa.gov/dwarf-planets/ceres/"},
+    "pluto": {"label": "Pluto", "kind": "dwarf_planet", "distance_au": 39.48, "radiation": "moderate", "outer": True, "surface_rover_ok": False, "source_url": "https://science.nasa.gov/dwarf-planets/pluto/"},
+    "haumea": {"label": "Haumea", "kind": "dwarf_planet", "distance_au": 43.1, "radiation": "moderate", "outer": True, "surface_rover_ok": False, "source_url": "https://science.nasa.gov/dwarf-planets/haumea/"},
+    "makemake": {"label": "Makemake", "kind": "dwarf_planet", "distance_au": 45.4, "radiation": "moderate", "outer": True, "surface_rover_ok": False, "source_url": "https://science.nasa.gov/dwarf-planets/makemake/"},
+    "eris": {"label": "Eris", "kind": "dwarf_planet", "distance_au": 67.7, "radiation": "moderate", "outer": True, "surface_rover_ok": False, "source_url": "https://science.nasa.gov/dwarf-planets/eris/"},
 }
 
 _SPACECRAFT_CATALOG: dict[str, dict[str, Any]] = {
@@ -42,9 +47,11 @@ _POWER_CATALOG: dict[str, dict[str, Any]] = {
     "mmrtg-nuclear": {"cost": 45, "output": 52, "outer_capable": True},
 }
 
+# Note: Kuiper Belt / Scattered Disk targets (Pluto, Haumea, Makemake, Eris) are
+# supported with extended Ka-band range in this simplified educational model.
 _COMMS_CATALOG: dict[str, dict[str, Any]] = {
     "xband-medium": {"cost": 15, "power_draw": 10, "max_range_au": 2.8, "data_rate": "medium"},
-    "kaband-high": {"cost": 28, "power_draw": 16, "max_range_au": 45.0, "data_rate": "high"},
+    "kaband-high": {"cost": 28, "power_draw": 16, "max_range_au": 75.0, "data_rate": "high"},
     "deep-space-optical": {"cost": 36, "power_draw": 20, "max_range_au": 20.0, "data_rate": "very_high"},
 }
 
@@ -57,7 +64,23 @@ _INSTRUMENT_CATALOG: dict[str, dict[str, Any]] = {
     "seismometer": {"cost": 14, "power_draw": 6, "science": 19, "label": "Planetary Seismometer"},
 }
 
-_SURFACE_TARGETS = frozenset({"moon", "mars", "ceres"})
+
+def list_supported_destinations() -> list[dict[str, Any]]:
+    """Return canonical destination metadata for frontend-backend schema alignment."""
+    return [
+        {
+            "id": dest_id,
+            "label": profile["label"],
+            "kind": profile["kind"],
+            "distance_au": profile["distance_au"],
+            "outer_solar_system": profile["outer"],
+            "surface_rover_compatible": profile["surface_rover_ok"],
+            "units": {"distance_au": "AU"},
+            "data_type": "verified_catalogue",
+            "source_url": profile["source_url"],
+        }
+        for dest_id, profile in DESTINATION_PROFILES.items()
+    ]
 
 
 class SimulationService:
@@ -70,7 +93,13 @@ class SimulationService:
         request: SimulationCreateRequest,
         owner_session_hash: str,
     ) -> Simulation:
-        dest = _DESTINATION_PROFILES[request.destination]
+        dest = DESTINATION_PROFILES.get(request.destination)
+        if dest is None:
+            raise ValidationDomainError(
+                f"Unsupported destination '{request.destination}'. "
+                f"Allowed destinations: {', '.join(DESTINATION_PROFILES.keys())}."
+            )
+
         sc = _SPACECRAFT_CATALOG[request.spacecraft]
         pw = _POWER_CATALOG[request.power_system]
         cm = _COMMS_CATALOG[request.comms_system]
@@ -91,8 +120,7 @@ class SimulationService:
         power_draw = cm["power_draw"] + sum(i["power_draw"] for i in chosen_instruments)
         power_output = pw["output"]
         if dest["outer"] and not pw["outer_capable"]:
-            # Heavily attenuated sunlight in the outer solar system (simplified educational factor)
-            power_output = max(8, int(pw["output"] * 0.2))
+            power_output = max(6, int(pw["output"] * 0.2))
 
         energy_margin = power_output - power_draw
         science_points = sum(i["science"] for i in chosen_instruments)
@@ -154,18 +182,32 @@ class SimulationService:
             recommendations.append("Upgrade the spacecraft class or select fewer instruments to meet payload limits.")
 
         # 3. Surface compatibility check
-        if sc["surface"] and request.destination not in _SURFACE_TARGETS:
+        if sc["surface"] and not dest["surface_rover_ok"]:
             add_event(
                 "Entry & Landing",
                 "Incompatible Landing Target",
                 "critical",
-                f"A surface rover cannot operate on {request.destination} in this educational model.",
+                f"A surface rover cannot operate on {dest['label']} in this educational model.",
                 0,
                 -40,
             )
-            recommendations.append("Select an orbiter or deep-space probe for gas giants, ice giants, or Venus.")
+            recommendations.append(
+                f"Select an orbiter or deep-space probe for {dest['label']} due to its environment or distance."
+            )
 
-        # 4. Cruise power & outer planet sunlight check
+        # 4. Thermal / inner solar system note for Mercury/Venus
+        if request.destination in {"mercury", "venus"} and sc["shielding"] < 2:
+            add_event(
+                "Target Environment",
+                "Thermal Shielding Stress",
+                "warning",
+                f"High solar heating near {dest['label']} ({dest['distance_au']} AU) strained the compact spacecraft bus.",
+                -6,
+                -12,
+            )
+            recommendations.append("Choose a flagship orbiter or deep-space probe with stronger shielding for inner-planet heat.")
+
+        # 5. Cruise power & outer planet sunlight check
         if dest["outer"] and not pw["outer_capable"]:
             add_event(
                 "Cruise Phase",
@@ -196,17 +238,17 @@ class SimulationService:
                 12,
             )
 
-        # 5. Communications range check
+        # 6. Communications range check
         if dest["distance_au"] > cm["max_range_au"]:
             add_event(
                 "Telemetry Downlink",
                 "Signal Range Exceeded",
                 "critical",
-                f"{request.comms_system} max range ({cm['max_range_au']} AU) cannot reach {request.destination} ({dest['distance_au']} AU).",
+                f"{request.comms_system} max range ({cm['max_range_au']} AU) cannot reach {dest['label']} ({dest['distance_au']} AU).",
                 0,
                 -25,
             )
-            recommendations.append("Choose Ka-Band high-gain communications for distant outer solar system targets.")
+            recommendations.append("Choose Ka-Band high-gain communications for distant outer solar system and Kuiper Belt targets.")
         else:
             add_event(
                 "Telemetry Downlink",
@@ -217,19 +259,19 @@ class SimulationService:
                 10,
             )
 
-        # 6. Radiation environment check
+        # 7. Radiation environment check
         if dest["radiation"] == "extreme" and sc["shielding"] < 3:
             add_event(
                 "Target Environment",
                 "Radiation Belt Fault",
                 "warning",
-                f"{request.destination.title()} has extreme radiation; limited shielding caused temporary safe mode.",
+                f"{dest['label']} has extreme radiation; limited shielding caused temporary safe mode.",
                 -8,
                 -15,
             )
             recommendations.append("Use a flagship orbiter or deep-space probe with stronger shielding for Jupiter missions.")
 
-        # 7. Science return milestone
+        # 8. Science return milestone
         science_bonus = min(15, int(science_points / 5))
         add_event(
             "Primary Science",
@@ -245,25 +287,25 @@ class SimulationService:
         if final_score >= 75 and not has_critical:
             outcome = "Success"
             summary = (
-                f"Simulated mission '{request.mission_name}' to {request.destination.title()} succeeded "
+                f"Simulated mission '{request.mission_name}' to {dest['label']} succeeded "
                 f"with balanced power, compatible subsystems, and a score of {final_score}/100."
             )
         elif final_score >= 45:
             outcome = "Partial Success"
             summary = (
                 f"Simulated mission '{request.mission_name}' achieved partial objectives at "
-                f"{request.destination.title()} ({final_score}/100), but faced engineering trade-off penalties."
+                f"{dest['label']} ({final_score}/100), but faced engineering trade-off penalties."
             )
         else:
             outcome = "Mission Failure"
             summary = (
                 f"Simulated mission '{request.mission_name}' failed critical subsystem checks for "
-                f"{request.destination.title()} ({final_score}/100). Review the recommendations to redesign."
+                f"{dest['label']} ({final_score}/100). Review the recommendations to redesign."
             )
 
         if not recommendations:
             recommendations.append(
-                "Explore a more distant destination such as Jupiter or Saturn to test outer-planet power and communications trade-offs."
+                "Explore a distant dwarf planet such as Pluto or Eris to test outer-system power and communications trade-offs."
             )
 
         simulation = Simulation(
@@ -284,6 +326,9 @@ class SimulationService:
                 "power_margin": energy_margin,
                 "science_value": science_points,
                 "distance_au": dest["distance_au"],
+                "units": {"budget": "fictional Mission Credits", "distance_au": "AU", "power": "model units"},
+                "data_type": "fictional_educational_model",
+                "distance_source_url": dest["source_url"],
                 "educational_disclaimer": EDUCATIONAL_DISCLAIMER,
             },
             recommendations_json=recommendations,

@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import DataError
 
 from app.core.logging import get_logger
 
@@ -109,6 +110,18 @@ def register_exception_handlers(app: FastAPI) -> None:
         return error_envelope(
             "VALIDATION_ERROR",
             friendly,
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            request_id,
+        )
+
+    @app.exception_handler(DataError)
+    async def handle_data_error(request: Request, exc: DataError) -> JSONResponse:
+        # e.g. NUL bytes, which PostgreSQL text columns reject
+        request_id = getattr(request.state, "request_id", None)
+        logger.warning("Database rejected input value", extra={"request_id": request_id, "path": request.url.path})
+        return error_envelope(
+            "VALIDATION_ERROR",
+            "Request contains a value that cannot be processed.",
             status.HTTP_422_UNPROCESSABLE_ENTITY,
             request_id,
         )

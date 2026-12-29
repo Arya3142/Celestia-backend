@@ -12,7 +12,7 @@ Standalone Python 3.12+ FastAPI backend serving verified planetary data, a curat
 
 ```text
 React + TypeScript Frontend (Firebase Hosting)
-        │  HTTPS + explicit CORS + X-Celestia-Session
+        │  HTTPS + explicit CORS (credentials) + HttpOnly cookie
         ▼
 Celestia FastAPI Service (Google Cloud Run)
   ├── Middleware: Request ID, body-size cap, security headers, rate limiter, TrustedHost, CORS
@@ -136,13 +136,16 @@ All endpoints return a consistent envelope:
 - `GET /api/nasa/earth-imagery?limit=10` — DSCOVR EPIC natural-color Earth imagery metadata + PNG URLs.
 - `GET /api/nasa/events?status=open&limit=20` — NASA EONET v3 natural events.
 - `GET /api/nasa/space-weather?type=CME&start_date=YYYY-MM-DD&end_date=YYYY-MM-DD` — NASA CCMC DONKI events (`FLR`, `CME`, `GST`, `IPS`, `SEP`, max 31 days).
+- `GET /api/session`, `POST /api/session`, `POST /api/session/revoke` — Persistent, expiring, revocable HttpOnly guest session cookie lifecycle (no raw token returned in JSON).
 - `GET /api/games` — Lists all 6 educational mini-games.
 - `GET /api/games/{game_id}/questions?difficulty=easy|medium|hard` — Public questions/scenarios (server strips `answer_key`).
-- `POST /api/games/{game_id}/attempts` — Submits answers/moves/designs/packets/matches. Rejects any client-supplied `score`. Returns `server_score` and `X-Celestia-Session` header if new guest.
-- `POST /api/simulations` — Runs the rule-based educational mission simulator and persists the simulation + event timeline.
-- `GET /api/simulations/{id}` — Returns simulation details (requires matching `X-Celestia-Session`).
-- `POST /api/results` — Body: `{"result_type": "game" | "simulation", "source_record_id": "<uuid>"}`. Copies score strictly from the server-computed record owned by the caller.
-- `GET /api/results/{id}` — Returns saved result (requires matching `X-Celestia-Session`).
+- `POST /api/games/{game_id}/attempts` — Submits answers/moves/designs/packets/matches. Rejects client-supplied `score`. Returns `server_score`, `attempt_status`, `explanation`, and sets the `HttpOnly` `celestia_session` cookie if none exists.
+- `GET /api/games/{game_id}/attempts/{attempt_id}` — Owner-scoped attempt lookup via cookie.
+- `GET /api/simulations/destinations` — Canonical list of all 14 supported destinations (8 planets, 5 dwarf planets, Moon).
+- `POST /api/simulations` — Runs the rule-based educational mission simulator across all 14 destinations and persists the event timeline.
+- `GET /api/simulations/{id}` — Returns simulation details (requires matching `HttpOnly` session cookie).
+- `POST /api/results` — Body: `{"result_type": "game" | "simulation", "source_record_id": "<uuid>"}`. Copies score strictly from the server-computed record owned by the caller's cookie session.
+- `GET /api/results/{id}` — Returns saved result (requires matching `HttpOnly` session cookie).
 - `DELETE /api/results/{id}` — Allows guest owner to delete their saved result.
 
 ### Example Requests
@@ -190,16 +193,26 @@ gcloud run deploy celestia-api \
   --max-instances 2 \
   --cpu 1 \
   --memory 512Mi \
-  --set-env-vars "ENVIRONMENT=production,DEBUG=false,ALLOWED_ORIGINS=https://your-frontend.web.app,ALLOWED_HOSTS=celestia-api-xxxxx.run.app" \
+  --set-env-vars "ENVIRONMENT=production,DEBUG=false,FRONTEND_ORIGINS=https://your-frontend.web.app,ALLOWED_HOSTS=celestia-api-xxxxx.run.app" \
   --set-secrets "DATABASE_URL=celestia-db-url:latest,NASA_API_KEY=celestia-nasa-key:latest,SESSION_SIGNING_SECRET=celestia-session-secret:latest"
 ```
 
-After deployment, verify:
+After deployment (Render or Cloud Run), verify health and CORS preflight:
 ```bash
-curl https://<YOUR-CLOUD-RUN-URL>/api/health
+curl https://<YOUR-BACKEND-URL>/api/health
+
+# CORS preflight OPTIONS check
+curl -i -X OPTIONS https://<YOUR-BACKEND-URL>/api/planets \
+  -H "Origin: https://your-frontend.web.app" \
+  -H "Access-Control-Request-Method: POST" \
+  -H "Access-Control-Request-Headers: Content-Type, Authorization"
 ```
 
-*(No public URL exists until you deploy the container and confirm `/api/health` responds HTTP 200.)*
+On **Render**, set the `FRONTEND_ORIGINS` environment variable to a comma-separated list of exact allowed origins (no trailing slashes, no wildcards), e.g.:
+```text
+FRONTEND_ORIGINS=http://localhost:3000,http://localhost:5173,https://your-frontend-domain.com
+```
+*(In production, include only your real frontend origins and omit localhost unless actively testing locally against the deployed backend.)*
 
 ---
 
@@ -214,7 +227,8 @@ curl https://<YOUR-CLOUD-RUN-URL>/api/health
 - [x] Secret redaction applied in structured JSON logs (`api_key` and PostgreSQL passwords).
 - [x] Server-side game & simulation scoring (`extra="forbid"` rejects client-supplied scores).
 - [x] Guest mode collects zero personal information (no names, emails, phones, or passwords).
-- [x] Signed `X-Celestia-Session` ownership tokens hashed with SHA-256 isolate saved simulations/results between guests.
+- [x] Persistent opaque guest session tokens hashed with SHA-256 in PostgreSQL (`guest_sessions`), delivered strictly via `HttpOnly` cookies (`Secure` + `SameSite=None` in prod), with expiry, revocation, and `Origin` CSRF checks.
+- [x] React frontend requests to session-scoped endpoints must use `credentials: 'include'`.
 - [x] `DELETE /api/results/{id}` supports user-initiated deletion; target data retention is `DATA_RETENTION_DAYS=90` (schedule a periodic cleanup job on Cloud Scheduler/Supabase pg_cron if running in production).
 
 ---

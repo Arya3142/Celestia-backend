@@ -6,8 +6,54 @@ import secrets
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, field_validator
+from urllib.parse import urlparse
+
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+DEFAULT_DEV_FRONTEND_ORIGINS = (
+    "http://localhost:3000,"
+    "http://localhost:5173,"
+    "http://127.0.0.1:3000,"
+    "http://127.0.0.1:5173"
+)
+
+
+def parse_frontend_origins(raw: str) -> list[str]:
+    """Parse and normalize a comma-separated list of CORS origins."""
+    origins: list[str] = []
+    seen: set[str] = set()
+    for part in raw.split(","):
+        cleaned = part.strip().rstrip("/")
+        if not cleaned or cleaned in seen:
+            continue
+        seen.add(cleaned)
+        origins.append(cleaned)
+    return origins
+
+
+def validate_frontend_origins(origins: list[str], *, environment: str) -> list[str]:
+    """Validate explicit CORS origins and block all wildcards (required for credentialed cookies)."""
+    if not origins:
+        raise ValueError("FRONTEND_ORIGINS must contain at least one explicit origin.")
+
+    for origin in origins:
+        if "*" in origin:
+            raise ValueError(
+                "Wildcard CORS origins are forbidden because cookie-based guest sessions require explicit origins."
+            )
+
+        parsed = urlparse(origin)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError(
+                f"Invalid CORS origin '{origin}': expected http(s)://host[:port]."
+            )
+        if parsed.path not in {"", "/"} or parsed.query or parsed.fragment:
+            raise ValueError(
+                f"Invalid CORS origin '{origin}': omit paths, queries, and fragments."
+            )
+
+    return origins
 
 
 class Settings(BaseSettings):
@@ -23,7 +69,7 @@ class Settings(BaseSettings):
     # Application
     APP_NAME: str = "Celestia API"
     APP_TAGLINE: str = "Explore. Design. Simulate. Discover."
-    APP_VERSION: str = "1.0.0"
+    APP_VERSION: str = "1.1.0"
     ENVIRONMENT: Literal["development", "staging", "production", "test"] = "development"
     DEBUG: bool = False
     LOG_LEVEL: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
@@ -31,9 +77,14 @@ class Settings(BaseSettings):
     # Network & Hosting
     HOST: str = "0.0.0.0"
     PORT: int = Field(default=8080, ge=1, le=65535)
-    ALLOWED_ORIGINS: str = "http://localhost:3000,http://localhost:5173"
+    # Primary env var for explicit CORS allowlist (comma-separated URLs, no trailing slash)
+    FRONTEND_ORIGINS: str = ""
+    # Deprecated alias retained solely for backward compatibility with older deployments
+    ALLOWED_ORIGINS: str = ""
     ALLOWED_HOSTS: str = "localhost,127.0.0.1,testserver"
     TRUST_PROXY_HEADERS: bool = True
+    # Number of trusted proxies that append to X-Forwarded-For (Cloud Run alone: 1)
+    TRUSTED_PROXY_HOPS: int = Field(default=1, ge=1, le=5)
 
     # Database (Supabase PostgreSQL connection string)
     DATABASE_URL: str = "postgresql+psycopg://postgres:postgres@localhost:5432/celestia"
@@ -66,6 +117,13 @@ class Settings(BaseSettings):
     NASA_EONET_URL: str = "https://eonet.gsfc.nasa.gov/api/v3/events"
     NASA_DONKI_BASE_URL: str = "https://ccmc.gsfc.nasa.gov/DONKI-API/get"
 
+    # Persistent HttpOnly Guest Session Cookie Settings
+    SESSION_COOKIE_NAME: str = "celestia_session"
+    SESSION_COOKIE_TTL_SECONDS: int = Field(default=2592000, ge=300, le=7776000)  # 30 days default, max 90
+    SESSION_COOKIE_SAMESITE: Literal["lax", "strict", "none"] | None = None
+    SESSION_COOKIE_SECURE: bool | None = None
+    SESSION_TOUCH_INTERVAL_SECONDS: int = Field(default=300, ge=60, le=3600)
+
     # Security & Rate Limiting
     SESSION_SIGNING_SECRET: str = Field(default_factory=lambda: secrets.token_urlsafe(32))
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = Field(default=60, ge=10, le=600)
@@ -85,16 +143,6 @@ class Settings(BaseSettings):
             raise ValueError("DEBUG must be false when ENVIRONMENT=production.")
         return value
 
-    @field_validator("ALLOWED_ORIGINS")
-    @classmethod
-    def validate_origins(cls, value: str, info) -> str:
-        origins = [o.strip() for o in value.split(",") if o.strip()]
-        if not origins:
-            raise ValueError("ALLOWED_ORIGINS must contain at least one explicit origin.")
-        if info.data.get("ENVIRONMENT") == "production" and "*" in origins:
-            raise ValueError("Wildcard CORS ('*') is forbidden in production.")
-        return ",".join(origins)
-
     @field_validator("DATABASE_URL")
     @classmethod
     def normalize_database_url(cls, value: str) -> str:
@@ -105,9 +153,37 @@ class Settings(BaseSettings):
             return value.replace("postgresql://", "postgresql+psycopg://", 1)
         return value
 
+    @model_validator(mode="after")
+    def resolve_and_validate_security_settings(self) -> Settings:
+        raw = self.FRONTEND_ORIGINS.strip() or self.ALLOWED_ORIGINS.strip()
+        if not raw:
+            if self.ENVIRONMENT == "production":
+                raise ValueError(
+                    "FRONTEND_ORIGINS must be explicitly set when ENVIRONMENT=production."
+                )
+            raw = DEFAULT_DEV_FRONTEND_ORIGINS
+
+        origins = validate_frontend_origins(
+            parse_frontend_origins(raw),
+            environment=self.ENVIRONMENT,
+        )
+        self.FRONTEND_ORIGINS = ",".join(origins)
+
+        # Enforce cookie attributes: production defaults to Secure + SameSite=None (cross-origin HTTPS)
+        if self.SESSION_COOKIE_SECURE is None:
+            self.SESSION_COOKIE_SECURE = self.ENVIRONMENT in {"production", "staging"}
+        if self.SESSION_COOKIE_SAMESITE is None:
+            self.SESSION_COOKIE_SAMESITE = "none" if self.SESSION_COOKIE_SECURE else "lax"
+
+        if self.ENVIRONMENT == "production" and not self.SESSION_COOKIE_SECURE:
+            raise ValueError("SESSION_COOKIE_SECURE must be true when ENVIRONMENT=production.")
+        if self.SESSION_COOKIE_SAMESITE == "none" and not self.SESSION_COOKIE_SECURE:
+            raise ValueError("SameSite='none' requires SESSION_COOKIE_SECURE=true.")
+        return self
+
     @property
     def cors_origins(self) -> list[str]:
-        return [o.strip().rstrip("/") for o in self.ALLOWED_ORIGINS.split(",") if o.strip()]
+        return parse_frontend_origins(self.FRONTEND_ORIGINS)
 
     @property
     def trusted_hosts(self) -> list[str]:

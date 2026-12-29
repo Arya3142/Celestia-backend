@@ -53,14 +53,16 @@ class CatalogRepository:
 
         if destination:
             dest_lower = destination.strip().lower()
+            stmt = stmt.join(MissionDestination, Mission.id == MissionDestination.mission_id)
+            count_stmt = count_stmt.join(
+                MissionDestination, Mission.id == MissionDestination.mission_id
+            )
             dest_filter = or_(
                 func.lower(MissionDestination.destination_id) == dest_lower,
                 func.lower(MissionDestination.destination_name).like(f"%{dest_lower}%"),
             )
-            # Subquery instead of JOIN + DISTINCT: PostgreSQL cannot DISTINCT JSON columns.
-            in_destination = Mission.id.in_(select(MissionDestination.mission_id).where(dest_filter))
-            stmt = stmt.where(in_destination)
-            count_stmt = count_stmt.where(in_destination)
+            stmt = stmt.where(dest_filter)
+            count_stmt = count_stmt.where(dest_filter)
 
         if status:
             status_filter = func.lower(Mission.status) == status.strip().lower()
@@ -94,7 +96,7 @@ class CatalogRepository:
         }
         order_expr = sort_map.get(sort, desc(Mission.launch_date).nulls_last())
 
-        stmt = stmt.order_by(order_expr, asc(Mission.name))
+        stmt = stmt.distinct().order_by(order_expr, asc(Mission.name))
         stmt = stmt.offset((page - 1) * limit).limit(limit)
 
         rows = list(self.db.scalars(stmt).unique().all())

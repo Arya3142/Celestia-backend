@@ -16,8 +16,8 @@
       "Visited and orbited by NASA's Dawn spacecraft starting in 2015.",
       "Contains abundant subsurface water ice and bright salt deposits inside Occator Crater."
     ],
-    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/ceres-dawn-pia19562-1920x1200-1.jpg",
-    "source_name": "NASA Science — Dwarf Planets (Ceres)",
+    "image_url": "https://images-assets.nasa.gov/image/PIA19562/PIA19562~small.jpg",
+    "source_name": "NASA Science \u2014 Dwarf Planets (Ceres)",
     "source_url": "https://science.nasa.gov/dwarf-planets/ceres/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z"
@@ -39,8 +39,8 @@
       "Explored up close by NASA's New Horizons flyby in July 2015.",
       "Forms a binary-like system with its largest moon Charon."
     ],
-    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/pluto-new-horizons-pia19952-1920x1200-1.jpg",
-    "source_name": "NASA Science — Dwarf Planets (Pluto)",
+    "image_url": "https://images-assets.nasa.gov/image/PIA19952/PIA19952~medium.jpg",
+    "source_name": "NASA Science \u2014 Dwarf Planets (Pluto)",
     "source_url": "https://science.nasa.gov/dwarf-planets/pluto/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z"
@@ -63,7 +63,7 @@
       "Has two known moons: Hi'iaka and Namaka."
     ],
     "image_url": null,
-    "source_name": "NASA Science — Dwarf Planets (Haumea)",
+    "source_name": "NASA Science \u2014 Dwarf Planets (Haumea)",
     "source_url": "https://science.nasa.gov/dwarf-planets/haumea/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z"
@@ -86,7 +86,7 @@
       "Orbits the Sun at an average distance of roughly 45.4 AU."
     ],
     "image_url": null,
-    "source_name": "NASA Science — Dwarf Planets (Makemake)",
+    "source_name": "NASA Science \u2014 Dwarf Planets (Makemake)",
     "source_url": "https://science.nasa.gov/dwarf-planets/makemake/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z"
@@ -103,13 +103,13 @@
     "rotation_period_hours": null,
     "known_moons": 1,
     "has_rings": false,
-    "description": "One of the largest known dwarf planets — slightly smaller in radius than Pluto but about 27% more massive — following a highly eccentric, inclined orbit.",
+    "description": "One of the largest known dwarf planets \u2014 slightly smaller in radius than Pluto but about 27% more massive \u2014 following a highly eccentric, inclined orbit.",
     "key_facts": [
       "Accompanied by one known moon named Dysnomia.",
       "Its discovery in 2005 directly catalyzed the 2006 IAU planetary classification."
     ],
-    "image_url": null,
-    "source_name": "NASA Science — Dwarf Planets (Eris)",
+    "image_url": "https://images-assets.nasa.gov/image/PIA17307/PIA17307~medium.jpg",
+    "source_name": "NASA Science \u2014 Dwarf Planets (Eris)",
     "source_url": "https://science.nasa.gov/dwarf-planets/eris/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z"

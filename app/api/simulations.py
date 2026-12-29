@@ -1,12 +1,11 @@
-"""Mission simulation API routes."""
+"""Mission simulation API routes using persistent HttpOnly guest sessions."""
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Path, Response, status
+from fastapi import APIRouter, Depends, Path, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import require_guest_session, resolve_or_issue_guest_session
-from app.core.security import SESSION_HEADER_NAME
 from app.database.connection import get_db
 from app.repositories.activity_repository import ActivityRepository
 from app.schemas.common import success_response
@@ -15,7 +14,11 @@ from app.schemas.simulation import (
     SimulationEventSchema,
     SimulationResponse,
 )
-from app.services.simulation_service import EDUCATIONAL_DISCLAIMER, SimulationService
+from app.services.simulation_service import (
+    EDUCATIONAL_DISCLAIMER,
+    SimulationService,
+    list_supported_destinations,
+)
 
 router = APIRouter(prefix="/simulations", tags=["Simulations"])
 
@@ -54,24 +57,31 @@ def _serialize_simulation(sim) -> dict:
     ).model_dump(mode="json")
 
 
+@router.get("/destinations")
+def get_supported_destinations() -> dict:
+    """Return canonical list of all 14 supported destinations (8 planets, 5 dwarf planets, Moon)."""
+    return success_response(
+        list_supported_destinations(),
+        source="NASA NSSDCA Planetary Fact Sheet & NASA Science",
+        source_url="https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+        verification_status="verified",
+        catalogue_note="Distances are verified mean solar distances (AU); simulation rules are educational abstractions.",
+    )
+
+
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_simulation(
     payload: SimulationCreateRequest,
-    response: Response,
-    session_info: tuple[str, str | None] = Depends(resolve_or_issue_guest_session),
+    owner_hash: str = Depends(resolve_or_issue_guest_session),
     db: Session = Depends(get_db),
 ) -> dict:
-    owner_hash, new_token = session_info
     service = SimulationService(ActivityRepository(db))
     sim = service.run_simulation(request=payload, owner_session_hash=owner_hash)
-    if new_token:
-        response.headers[SESSION_HEADER_NAME] = new_token
 
     return success_response(
         _serialize_simulation(sim),
         source="Celestia Educational Simulation Engine",
         catalogue_note=EDUCATIONAL_DISCLAIMER,
-        session_token=new_token,
     )
 
 

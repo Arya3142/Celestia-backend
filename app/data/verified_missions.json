@@ -18,13 +18,18 @@
       "Neil Armstrong and Buzz Aldrin walked on the Moon on July 20, 1969.",
       "Returned 21.55 kg of lunar samples to Earth."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/as11-40-5874/as11-40-5874~medium.jpg",
     "source_name": "NASA Missions Directory",
     "source_url": "https://www.nasa.gov/mission/apollo-11/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "moon", "destination_name": "Moon", "destination_kind": "moon", "is_primary": true}
+      {
+        "destination_id": "moon",
+        "destination_name": "Moon",
+        "destination_kind": "moon",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -45,15 +50,30 @@
       "Captured detailed imagery of Jupiter's Great Red Spot and Saturn's rings.",
       "Crossed the heliopause into interstellar space in August 2012."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/PIA17046/PIA17046~medium.jpg",
     "source_name": "NASA Voyager Mission",
     "source_url": "https://science.nasa.gov/mission/voyager/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "jupiter", "destination_name": "Jupiter", "destination_kind": "planet", "is_primary": true},
-      {"destination_id": "saturn", "destination_name": "Saturn", "destination_kind": "planet", "is_primary": false},
-      {"destination_id": "interstellar", "destination_name": "Interstellar Space", "destination_kind": "region", "is_primary": false}
+      {
+        "destination_id": "jupiter",
+        "destination_name": "Jupiter",
+        "destination_kind": "planet",
+        "is_primary": true
+      },
+      {
+        "destination_id": "saturn",
+        "destination_name": "Saturn",
+        "destination_kind": "planet",
+        "is_primary": false
+      },
+      {
+        "destination_id": "interstellar",
+        "destination_name": "Interstellar Space",
+        "destination_kind": "region",
+        "is_primary": false
+      }
     ]
   },
   {
@@ -74,16 +94,36 @@
       "Completed flybys of Jupiter (1979), Saturn (1981), Uranus (1986), and Neptune (1989).",
       "Entered interstellar space in November 2018."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/PIA01492/PIA01492~medium.jpg",
     "source_name": "NASA Voyager Mission",
     "source_url": "https://science.nasa.gov/mission/voyager/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "jupiter", "destination_name": "Jupiter", "destination_kind": "planet", "is_primary": true},
-      {"destination_id": "saturn", "destination_name": "Saturn", "destination_kind": "planet", "is_primary": false},
-      {"destination_id": "uranus", "destination_name": "Uranus", "destination_kind": "planet", "is_primary": false},
-      {"destination_id": "neptune", "destination_name": "Neptune", "destination_kind": "planet", "is_primary": false}
+      {
+        "destination_id": "jupiter",
+        "destination_name": "Jupiter",
+        "destination_kind": "planet",
+        "is_primary": true
+      },
+      {
+        "destination_id": "saturn",
+        "destination_name": "Saturn",
+        "destination_kind": "planet",
+        "is_primary": false
+      },
+      {
+        "destination_id": "uranus",
+        "destination_name": "Uranus",
+        "destination_kind": "planet",
+        "is_primary": false
+      },
+      {
+        "destination_id": "neptune",
+        "destination_name": "Neptune",
+        "destination_kind": "planet",
+        "is_primary": false
+      }
     ]
   },
   {
@@ -104,13 +144,18 @@
       "Produced the Hubble Ultra Deep Field.",
       "Helped refine the age of the universe to approximately 13.8 billion years."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/sts125-s-039/sts125-s-039~medium.jpg",
     "source_name": "NASA Hubble Mission",
     "source_url": "https://science.nasa.gov/mission/hubble/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "earth", "destination_name": "Earth", "destination_kind": "planet", "is_primary": true}
+      {
+        "destination_id": "earth",
+        "destination_name": "Earth",
+        "destination_kind": "planet",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -131,13 +176,18 @@
       "Huygens landed on Titan in January 2005.",
       "Discovered icy plumes erupting from a subsurface ocean on Enceladus."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/PIA08329/PIA08329~medium.jpg",
     "source_name": "NASA Cassini Mission",
     "source_url": "https://science.nasa.gov/mission/cassini/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "saturn", "destination_name": "Saturn", "destination_kind": "planet", "is_primary": true}
+      {
+        "destination_id": "saturn",
+        "destination_name": "Saturn",
+        "destination_kind": "planet",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -158,13 +208,18 @@
       "Completed over 4,000 orbits of Mercury.",
       "Confirmed evidence for water ice inside permanently shadowed polar craters."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/PIA15162/PIA15162~medium.jpg",
     "source_name": "NASA MESSENGER Mission",
     "source_url": "https://science.nasa.gov/mission/messenger/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "mercury", "destination_name": "Mercury", "destination_kind": "planet", "is_primary": true}
+      {
+        "destination_id": "mercury",
+        "destination_name": "Mercury",
+        "destination_kind": "planet",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -185,14 +240,24 @@
       "Flew past Pluto on July 14, 2015.",
       "Completed the flyby of 486958 Arrokoth on January 1, 2019."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/PIA19952/PIA19952~medium.jpg",
     "source_name": "NASA New Horizons Mission",
     "source_url": "https://science.nasa.gov/mission/new-horizons/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "pluto", "destination_name": "Pluto", "destination_kind": "dwarf_planet", "is_primary": true},
-      {"destination_id": "kuiper-belt", "destination_name": "Kuiper Belt", "destination_kind": "region", "is_primary": false}
+      {
+        "destination_id": "pluto",
+        "destination_name": "Pluto",
+        "destination_kind": "dwarf_planet",
+        "is_primary": true
+      },
+      {
+        "destination_id": "kuiper-belt",
+        "destination_name": "Kuiper Belt",
+        "destination_kind": "region",
+        "is_primary": false
+      }
     ]
   },
   {
@@ -204,7 +269,7 @@
     "launch_date": "2007-09-27",
     "end_date": "2018-11-01",
     "spacecraft": "Dawn ion-propulsion orbiter",
-    "description": "First spacecraft to orbit two extraterrestrial bodies — the protoplanet Vesta and dwarf planet Ceres in the main asteroid belt.",
+    "description": "First spacecraft to orbit two extraterrestrial bodies \u2014 the protoplanet Vesta and dwarf planet Ceres in the main asteroid belt.",
     "objectives": [
       "Compare rocky Vesta with icy Ceres to study early solar system formation.",
       "Demonstrate long-duration solar-electric ion propulsion."
@@ -213,13 +278,18 @@
       "Orbited Vesta from 2011 to 2012.",
       "Entered orbit around dwarf planet Ceres in March 2015."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/PIA19562/PIA19562~small.jpg",
     "source_name": "NASA Dawn Mission",
     "source_url": "https://science.nasa.gov/mission/dawn/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "ceres", "destination_name": "Ceres", "destination_kind": "dwarf_planet", "is_primary": true}
+      {
+        "destination_id": "ceres",
+        "destination_name": "Ceres",
+        "destination_kind": "dwarf_planet",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -240,13 +310,18 @@
       "Entered Jupiter orbit on July 4, 2016.",
       "Executed close flybys of Ganymede, Europa, and Io."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/PIA22946/PIA22946~medium.jpg",
     "source_name": "NASA Juno Mission",
     "source_url": "https://science.nasa.gov/mission/juno/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "jupiter", "destination_name": "Jupiter", "destination_kind": "planet", "is_primary": true}
+      {
+        "destination_id": "jupiter",
+        "destination_name": "Jupiter",
+        "destination_kind": "planet",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -267,13 +342,18 @@
       "Landed in Gale Crater on August 6, 2012.",
       "Found ancient streambeds, clay minerals, and organic molecules."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/PIA19808/PIA19808~medium.jpg",
     "source_name": "NASA Curiosity Mission",
     "source_url": "https://science.nasa.gov/mission/msl-curiosity/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "mars", "destination_name": "Mars", "destination_kind": "planet", "is_primary": true}
+      {
+        "destination_id": "mars",
+        "destination_name": "Mars",
+        "destination_kind": "planet",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -293,14 +373,24 @@
     "achievements": [
       "Delivered sample capsule from Bennu to Utah on September 24, 2023."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/DSCN0120/DSCN0120~large.jpg",
     "source_name": "NASA OSIRIS-REx Mission",
     "source_url": "https://science.nasa.gov/mission/osiris-rex/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "bennu", "destination_name": "Asteroid Bennu", "destination_kind": "asteroid", "is_primary": true},
-      {"destination_id": "apophis", "destination_name": "Asteroid Apophis", "destination_kind": "asteroid", "is_primary": false}
+      {
+        "destination_id": "bennu",
+        "destination_name": "Asteroid Bennu",
+        "destination_kind": "asteroid",
+        "is_primary": true
+      },
+      {
+        "destination_id": "apophis",
+        "destination_name": "Asteroid Apophis",
+        "destination_kind": "asteroid",
+        "is_primary": false
+      }
     ]
   },
   {
@@ -321,14 +411,24 @@
       "Became the first spacecraft to enter the Sun's corona in 2021.",
       "Completed record close solar perihelion passes using Venus gravity assists."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/KSC-20180419-PH_KLS01_0054/KSC-20180419-PH_KLS01_0054~medium.jpg",
     "source_name": "NASA Parker Solar Probe Mission",
     "source_url": "https://science.nasa.gov/mission/parker-solar-probe/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "sun", "destination_name": "Sun", "destination_kind": "star", "is_primary": true},
-      {"destination_id": "venus", "destination_name": "Venus", "destination_kind": "planet", "is_primary": false}
+      {
+        "destination_id": "sun",
+        "destination_name": "Sun",
+        "destination_kind": "star",
+        "is_primary": true
+      },
+      {
+        "destination_id": "venus",
+        "destination_name": "Venus",
+        "destination_kind": "planet",
+        "is_primary": false
+      }
     ]
   },
   {
@@ -351,13 +451,18 @@
       "Supported 72 powered flights of the Ingenuity Mars Helicopter.",
       "Generated breathable oxygen from Martian CO2 via MOXIE."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/PIA24428/PIA24428~medium.jpg",
     "source_name": "NASA Perseverance Mission",
     "source_url": "https://science.nasa.gov/mission/mars-2020-perseverance/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "mars", "destination_name": "Mars", "destination_kind": "planet", "is_primary": true}
+      {
+        "destination_id": "mars",
+        "destination_name": "Mars",
+        "destination_kind": "planet",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -378,13 +483,18 @@
       "Operating in halo orbit at Sun-Earth Lagrange point L2.",
       "Delivered the deepest infrared views of the early universe."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/GSFC_20161102_2016-21507_012/GSFC_20161102_2016-21507_012~medium.jpg",
     "source_name": "NASA James Webb Space Telescope",
     "source_url": "https://science.nasa.gov/mission/webb/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "earth", "destination_name": "Earth", "destination_kind": "planet", "is_primary": true}
+      {
+        "destination_id": "earth",
+        "destination_name": "Earth",
+        "destination_kind": "planet",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -404,13 +514,18 @@
     "achievements": [
       "Traveled beyond the Moon in distant retrograde orbit before splashing down safely."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/Artemis%20I%20FD%2017%20Orion%20and%20a%20Crescent%20Moon/Artemis%20I%20FD%2017%20Orion%20and%20a%20Crescent%20Moon~medium.jpg",
     "source_name": "NASA Artemis Program",
     "source_url": "https://www.nasa.gov/mission/artemis-i/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "moon", "destination_name": "Moon", "destination_kind": "moon", "is_primary": true}
+      {
+        "destination_id": "moon",
+        "destination_name": "Moon",
+        "destination_kind": "moon",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -430,14 +545,24 @@
     "achievements": [
       "Successfully launched aboard a Falcon Heavy in October 2024."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/PIA25236/PIA25236~medium.jpg",
     "source_name": "NASA Europa Clipper Mission",
     "source_url": "https://science.nasa.gov/mission/europa-clipper/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "jupiter", "destination_name": "Jupiter", "destination_kind": "planet", "is_primary": true},
-      {"destination_id": "mars", "destination_name": "Mars", "destination_kind": "planet", "is_primary": false}
+      {
+        "destination_id": "jupiter",
+        "destination_name": "Jupiter",
+        "destination_kind": "planet",
+        "is_primary": true
+      },
+      {
+        "destination_id": "mars",
+        "destination_name": "Mars",
+        "destination_kind": "planet",
+        "is_primary": false
+      }
     ]
   },
   {
@@ -457,13 +582,18 @@
     "achievements": [
       "Supplies continuous public sunlit-Earth imagery via the NASA EPIC API."
     ],
-    "image_url": null,
+    "image_url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000522/GSFC_20171208_Archive_e000522~medium.jpg",
     "source_name": "NASA EPIC Mission",
     "source_url": "https://epic.gsfc.nasa.gov/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "earth", "destination_name": "Earth", "destination_kind": "planet", "is_primary": true}
+      {
+        "destination_id": "earth",
+        "destination_name": "Earth",
+        "destination_kind": "planet",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -483,13 +613,18 @@
     "achievements": [
       "First spacecraft to orbit a comet and accompany it past perihelion."
     ],
-    "image_url": null,
-    "source_name": "NASA Solar System Exploration — Rosetta",
+    "image_url": "https://images-assets.nasa.gov/image/PIA21068/PIA21068~medium.jpg",
+    "source_name": "NASA Solar System Exploration \u2014 Rosetta",
     "source_url": "https://science.nasa.gov/mission/rosetta/",
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "comet-67p", "destination_name": "Comet 67P", "destination_kind": "comet", "is_primary": true}
+      {
+        "destination_id": "comet-67p",
+        "destination_name": "Comet 67P",
+        "destination_kind": "comet",
+        "is_primary": true
+      }
     ]
   },
   {
@@ -513,7 +648,12 @@
     "verification_status": "verified",
     "last_verified_at": "2026-12-29T00:00:00Z",
     "destinations": [
-      {"destination_id": "saturn", "destination_name": "Saturn", "destination_kind": "planet", "is_primary": true}
+      {
+        "destination_id": "saturn",
+        "destination_name": "Saturn",
+        "destination_kind": "planet",
+        "is_primary": true
+      }
     ]
   }
 ]

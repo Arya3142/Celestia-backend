@@ -21,13 +21,13 @@ class ResponseMeta(BaseModel):
     last_updated: str = Field(default_factory=utc_iso_now)
     source_url: str | None = None
     verification_status: str | None = None
+    data_type: str | None = None
     cached: bool | None = None
     catalogue_note: str | None = None
     page: int | None = None
     limit: int | None = None
     total: int | None = None
     total_pages: int | None = None
-    session_token: str | None = None
 
 
 class ApiSuccess(BaseModel, Generic[T]):
@@ -53,12 +53,14 @@ def build_pagination_meta(
     limit: int,
     total: int,
     source_url: str | None = None,
+    data_type: str | None = None,
     catalogue_note: str | None = None,
     last_updated: str | None = None,
 ) -> ResponseMeta:
     return ResponseMeta(
         source=source,
         source_url=source_url,
+        data_type=data_type,
         catalogue_note=catalogue_note,
         last_updated=last_updated or utc_iso_now(),
         page=page,
@@ -75,18 +77,18 @@ def success_response(
     last_updated: str | None = None,
     source_url: str | None = None,
     verification_status: str | None = None,
+    data_type: str | None = None,
     cached: bool | None = None,
     catalogue_note: str | None = None,
-    session_token: str | None = None,
 ) -> dict[str, Any]:
     meta = ResponseMeta(
         source=source,
         last_updated=last_updated or utc_iso_now(),
         source_url=source_url,
         verification_status=verification_status,
+        data_type=data_type,
         cached=cached,
         catalogue_note=catalogue_note,
-        session_token=session_token,
     )
     return {
         "success": True,

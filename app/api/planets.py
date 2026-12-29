@@ -22,6 +22,7 @@ def list_planets(db: Session = Depends(get_db)) -> dict:
         source="NASA NSSDCA Planetary Fact Sheet (Metric)",
         source_url="https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
         verification_status="verified",
+        data_type="verified_catalogue",
     )
 
 
@@ -38,4 +39,5 @@ def get_planet(
         source_url=planet["source_url"],
         last_updated=planet["last_verified_at"],
         verification_status=planet["verification_status"],
+        data_type="verified_catalogue",
     )

@@ -39,8 +39,9 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         if self.settings.TRUST_PROXY_HEADERS:
             forwarded = request.headers.get("X-Forwarded-For", "")
             if forwarded:
-                # The last hop is appended by the trusted proxy; earlier ones are client-controlled.
-                return forwarded.split(",")[-1].strip()[:64]
+                # Count from the right: entries further left are client-supplied and spoofable
+                hops = [h.strip() for h in forwarded.split(",")]
+                return hops[-min(self.settings.TRUSTED_PROXY_HOPS, len(hops))][:64]
         return (request.client.host if request.client else "unknown")[:64]
 
     async def dispatch(self, request: Request, call_next) -> Response:
