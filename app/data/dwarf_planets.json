@@ -1,0 +1,117 @@
+[
+  {
+    "id": "ceres",
+    "name": "Ceres",
+    "region": "Main Asteroid Belt",
+    "discovery_year": 1801,
+    "mean_radius_km": 476.0,
+    "mass_kg_scientific": "9.39e20",
+    "semi_major_axis_au": 2.77,
+    "orbital_period_years": 4.6,
+    "rotation_period_hours": 9.1,
+    "known_moons": 0,
+    "has_rings": false,
+    "description": "The largest object in the main asteroid belt between Mars and Jupiter and the only dwarf planet in the inner solar system.",
+    "key_facts": [
+      "Visited and orbited by NASA's Dawn spacecraft starting in 2015.",
+      "Contains abundant subsurface water ice and bright salt deposits inside Occator Crater."
+    ],
+    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/ceres-dawn-pia19562-1920x1200-1.jpg",
+    "source_name": "NASA Science — Dwarf Planets (Ceres)",
+    "source_url": "https://science.nasa.gov/dwarf-planets/ceres/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "pluto",
+    "name": "Pluto",
+    "region": "Kuiper Belt",
+    "discovery_year": 1930,
+    "mean_radius_km": 1188.0,
+    "mass_kg_scientific": "1.303e22",
+    "semi_major_axis_au": 39.48,
+    "orbital_period_years": 248.0,
+    "rotation_period_hours": -153.3,
+    "known_moons": 5,
+    "has_rings": false,
+    "description": "A complex icy world in the Kuiper Belt featuring water-ice mountains, nitrogen-ice glaciers like Sputnik Planitia, and a tenuous blue-haze atmosphere.",
+    "key_facts": [
+      "Explored up close by NASA's New Horizons flyby in July 2015.",
+      "Forms a binary-like system with its largest moon Charon."
+    ],
+    "image_url": "https://science.nasa.gov/wp-content/uploads/2023/05/pluto-new-horizons-pia19952-1920x1200-1.jpg",
+    "source_name": "NASA Science — Dwarf Planets (Pluto)",
+    "source_url": "https://science.nasa.gov/dwarf-planets/pluto/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "haumea",
+    "name": "Haumea",
+    "region": "Kuiper Belt",
+    "discovery_year": 2004,
+    "mean_radius_km": 772.0,
+    "mass_kg_scientific": "4.01e21",
+    "semi_major_axis_au": 43.1,
+    "orbital_period_years": 283.0,
+    "rotation_period_hours": 3.9,
+    "known_moons": 2,
+    "has_rings": true,
+    "description": "A rapidly spinning, elongated Kuiper Belt dwarf planet encased in crystalline water ice with a confirmed ring system.",
+    "key_facts": [
+      "Spins once roughly every 3.9 hours, stretching it into a flattened ellipsoid.",
+      "Has two known moons: Hi'iaka and Namaka."
+    ],
+    "image_url": null,
+    "source_name": "NASA Science — Dwarf Planets (Haumea)",
+    "source_url": "https://science.nasa.gov/dwarf-planets/haumea/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "makemake",
+    "name": "Makemake",
+    "region": "Kuiper Belt",
+    "discovery_year": 2005,
+    "mean_radius_km": 715.0,
+    "mass_kg_scientific": "3.1e21",
+    "semi_major_axis_au": 45.4,
+    "orbital_period_years": 307.0,
+    "rotation_period_hours": 22.8,
+    "known_moons": 1,
+    "has_rings": false,
+    "description": "A reddish-brown Kuiper Belt dwarf planet covered in frozen methane and ethane frosts; its discovery helped prompt the IAU's 2006 dwarf planet category.",
+    "key_facts": [
+      "Has one known small, dark moon provisionally designated MK 2.",
+      "Orbits the Sun at an average distance of roughly 45.4 AU."
+    ],
+    "image_url": null,
+    "source_name": "NASA Science — Dwarf Planets (Makemake)",
+    "source_url": "https://science.nasa.gov/dwarf-planets/makemake/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z"
+  },
+  {
+    "id": "eris",
+    "name": "Eris",
+    "region": "Scattered Disk / Outer Kuiper Belt",
+    "discovery_year": 2005,
+    "mean_radius_km": 1163.0,
+    "mass_kg_scientific": "1.67e22",
+    "semi_major_axis_au": 67.7,
+    "orbital_period_years": 558.0,
+    "rotation_period_hours": null,
+    "known_moons": 1,
+    "has_rings": false,
+    "description": "One of the largest known dwarf planets — slightly smaller in radius than Pluto but about 27% more massive — following a highly eccentric, inclined orbit.",
+    "key_facts": [
+      "Accompanied by one known moon named Dysnomia.",
+      "Its discovery in 2005 directly catalyzed the 2006 IAU planetary classification."
+    ],
+    "image_url": null,
+    "source_name": "NASA Science — Dwarf Planets (Eris)",
+    "source_url": "https://science.nasa.gov/dwarf-planets/eris/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z"
+  }
+]

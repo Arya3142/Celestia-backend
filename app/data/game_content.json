@@ -1,0 +1,365 @@
+{
+  "games": [
+    {
+      "id": "planet-identification",
+      "title": "Planet Identification",
+      "category": "quiz",
+      "difficulty_levels": ["easy", "medium", "hard"],
+      "description": "Identify planets and dwarf planets from verified NASA physical, orbital, and atmospheric clues.",
+      "abstraction_note": "Educational quiz grounded in NASA NSSDCA Planetary Fact Sheet metrics.",
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": "mars-rover-navigation",
+      "title": "Mars Rover Navigation",
+      "category": "puzzle",
+      "difficulty_levels": ["easy", "medium", "hard"],
+      "description": "Guide a rover across a grid terrain to collect geological samples while avoiding boulders and managing limited energy.",
+      "abstraction_note": "Simplified 2D grid abstraction illustrating traverse planning, obstacle avoidance, and energy budgeting rather than real Martian terrain physics.",
+      "max_score": 100,
+      "display_order": 2
+    },
+    {
+      "id": "mission-budget-challenge",
+      "title": "Mission Budget Challenge",
+      "category": "design",
+      "difficulty_levels": ["easy", "medium", "hard"],
+      "description": "Assemble a compatible spacecraft, power system, communication link, and science payload within a fictional mission budget.",
+      "abstraction_note": "Educational trade-off exercise using fictional cost units and simplified engineering compatibility rules.",
+      "max_score": 100,
+      "display_order": 3
+    },
+    {
+      "id": "asteroid-discovery",
+      "title": "Asteroid Discovery",
+      "category": "data-analysis",
+      "difficulty_levels": ["easy", "medium", "hard"],
+      "description": "Interpret real NASA NeoWs observations and compare asteroid dimensions, close-approach distances, and official classification criteria.",
+      "abstraction_note": "Uses live NASA NeoWs measurements when available; never assigns unsupported hazard ratings.",
+      "max_score": 100,
+      "display_order": 4
+    },
+    {
+      "id": "deep-space-communication-rescue",
+      "title": "Deep Space Communication Rescue",
+      "category": "systems",
+      "difficulty_levels": ["easy", "medium", "hard"],
+      "description": "Prioritize and route critical science telemetry packets through limited Deep Space Network bandwidth and communication windows.",
+      "abstraction_note": "Simplified packet-routing and one-way light-time educational model illustrating telemetry prioritization.",
+      "max_score": 100,
+      "display_order": 5
+    },
+    {
+      "id": "solar-system-mission-match",
+      "title": "Solar System Mission Match",
+      "category": "matching",
+      "difficulty_levels": ["easy", "medium", "hard"],
+      "description": "Match verified NASA missions to their planetary destinations, spacecraft classes, and primary scientific objectives.",
+      "abstraction_note": "Derived directly from Celestia's curated, source-linked NASA mission catalogue.",
+      "max_score": 100,
+      "display_order": 6
+    }
+  ],
+  "questions": [
+    {
+      "id": "pi-easy-1",
+      "game_id": "planet-identification",
+      "difficulty": "easy",
+      "sequence_order": 1,
+      "prompt": "Which planet has the highest average surface temperature (~464 C) due to a dense carbon dioxide greenhouse atmosphere?",
+      "payload": {
+        "options": [
+          {"id": "mercury", "label": "Mercury"},
+          {"id": "venus", "label": "Venus"},
+          {"id": "mars", "label": "Mars"},
+          {"id": "jupiter", "label": "Jupiter"}
+        ],
+        "clue_metrics": {"mean_temperature_c": 464, "has_rings": false}
+      },
+      "answer_key": {"correct_option": "venus"},
+      "explanation": "Although Mercury is closer to the Sun, Venus's thick CO2 atmosphere traps heat in a runaway greenhouse effect, raising its mean surface temperature to about 464 C.",
+      "points": 25,
+      "source_name": "NASA NSSDCA Planetary Fact Sheet",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "id": "pi-easy-2",
+      "game_id": "planet-identification",
+      "difficulty": "easy",
+      "sequence_order": 2,
+      "prompt": "Which planet is the largest in our solar system, with a diameter of about 142,984 km?",
+      "payload": {
+        "options": [
+          {"id": "saturn", "label": "Saturn"},
+          {"id": "neptune", "label": "Neptune"},
+          {"id": "jupiter", "label": "Jupiter"},
+          {"id": "earth", "label": "Earth"}
+        ],
+        "clue_metrics": {"diameter_km": 142984, "gravity_m_s2": 23.1}
+      },
+      "answer_key": {"correct_option": "jupiter"},
+      "explanation": "Jupiter is over twice as massive as all other solar system planets combined, with an equatorial diameter of 142,984 km.",
+      "points": 25,
+      "source_name": "NASA NSSDCA Planetary Fact Sheet",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "id": "pi-medium-1",
+      "game_id": "planet-identification",
+      "difficulty": "medium",
+      "sequence_order": 1,
+      "prompt": "Which gas giant has a mean density (687 kg/m^3) lower than liquid water?",
+      "payload": {
+        "options": [
+          {"id": "jupiter", "label": "Jupiter"},
+          {"id": "saturn", "label": "Saturn"},
+          {"id": "uranus", "label": "Uranus"},
+          {"id": "neptune", "label": "Neptune"}
+        ],
+        "clue_metrics": {"density_kg_m3": 687, "has_rings": true}
+      },
+      "answer_key": {"correct_option": "saturn"},
+      "explanation": "Saturn's bulk density is roughly 687 kg/m^3, compared to liquid water at ~1,000 kg/m^3.",
+      "points": 25,
+      "source_name": "NASA NSSDCA Planetary Fact Sheet",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "id": "pi-hard-1",
+      "game_id": "planet-identification",
+      "difficulty": "hard",
+      "sequence_order": 1,
+      "prompt": "Which planet rolls along its orbit with an extreme axial tilt of 97.8 degrees?",
+      "payload": {
+        "options": [
+          {"id": "venus", "label": "Venus"},
+          {"id": "mars", "label": "Mars"},
+          {"id": "uranus", "label": "Uranus"},
+          {"id": "neptune", "label": "Neptune"}
+        ],
+        "clue_metrics": {"axial_tilt_deg": 97.8, "orbital_period_days": 30589}
+      },
+      "answer_key": {"correct_option": "uranus"},
+      "explanation": "Uranus's 97.8-degree axial tilt gives it extreme 42-year-long polar seasons during its 84-year orbit.",
+      "points": 25,
+      "source_name": "NASA NSSDCA Planetary Fact Sheet",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    },
+    {
+      "id": "mrn-easy-1",
+      "game_id": "mars-rover-navigation",
+      "difficulty": "easy",
+      "sequence_order": 1,
+      "prompt": "Navigate the rover from (0,0) to collect both science samples and reach the uplink beacon at (4,4) within 14 energy units.",
+      "payload": {
+        "level_id": "jezero-basin-1",
+        "grid_width": 5,
+        "grid_height": 5,
+        "start": [0, 0],
+        "goal": [4, 4],
+        "obstacles": [[1, 1], [2, 2], [3, 1]],
+        "samples": [[0, 2], [3, 3]],
+        "energy_budget": 14,
+        "allowed_moves": ["N", "S", "E", "W"]
+      },
+      "answer_key": {"min_samples_required": 2, "must_reach_goal": true},
+      "explanation": "Efficient route planning avoids steep boulder hazards while maximizing sample return per unit of rover energy.",
+      "points": 100,
+      "source_name": "Celestia Educational Simulation Model",
+      "source_url": "https://science.nasa.gov/mission/mars-2020-perseverance/"
+    },
+    {
+      "id": "mrn-medium-1",
+      "game_id": "mars-rover-navigation",
+      "difficulty": "medium",
+      "sequence_order": 1,
+      "prompt": "Navigate the rocky delta terrain from (0,0) to (5,5), collect all 3 core samples, and stay within 16 energy units.",
+      "payload": {
+        "level_id": "gale-delta-2",
+        "grid_width": 6,
+        "grid_height": 6,
+        "start": [0, 0],
+        "goal": [5, 5],
+        "obstacles": [[1, 0], [1, 2], [2, 4], [3, 2], [4, 1], [4, 3]],
+        "samples": [[0, 3], [2, 1], [4, 5]],
+        "energy_budget": 16,
+        "allowed_moves": ["N", "S", "E", "W"]
+      },
+      "answer_key": {"min_samples_required": 3, "must_reach_goal": true},
+      "explanation": "Careful sequencing of geological waypoints reduces backtracking and preserves battery reserves for night survival.",
+      "points": 100,
+      "source_name": "Celestia Educational Simulation Model",
+      "source_url": "https://science.nasa.gov/mission/msl-curiosity/"
+    },
+    {
+      "id": "mbc-easy-1",
+      "game_id": "mission-budget-challenge",
+      "difficulty": "easy",
+      "sequence_order": 1,
+      "prompt": "Design a Mars orbital reconnaissance mission using at most 100 fictional Mission Credits (MC) while keeping power and communications compatible.",
+      "payload": {
+        "scenario_id": "mars-orbiter-100",
+        "target_destination": "mars",
+        "budget_limit": 100,
+        "required_categories": ["spacecraft", "power", "comms", "instrument"],
+        "catalog": {
+          "spacecraft": [
+            {"id": "small-orbiter", "name": "Compact Orbiter Bus", "cost": 25, "max_instruments": 2, "mass_limit": 40, "supported_destinations": ["mars", "venus", "moon", "earth"]},
+            {"id": "flagship-orbiter", "name": "Deep-Space Orbiter Bus", "cost": 45, "max_instruments": 4, "mass_limit": 80, "supported_destinations": ["mars", "jupiter", "saturn", "pluto"]}
+          ],
+          "power": [
+            {"id": "solar-standard", "name": "Standard Solar Arrays", "cost": 15, "power_output": 35, "outer_planet_capable": false},
+            {"id": "solar-high-eff", "name": "High-Efficiency Solar Arrays", "cost": 25, "power_output": 55, "outer_planet_capable": false},
+            {"id": "mmrtg-nuclear", "name": "Radioisotope Power Source (Educational Model)", "cost": 45, "power_output": 50, "outer_planet_capable": true}
+          ],
+          "comms": [
+            {"id": "xband-medium", "name": "X-Band Medium-Gain Dish", "cost": 15, "power_draw": 10, "max_range_au": 2.5},
+            {"id": "kaband-high", "name": "Ka-Band High-Gain Dish", "cost": 28, "power_draw": 18, "max_range_au": 45.0}
+          ],
+          "instruments": [
+            {"id": "hi-res-camera", "name": "Orbital Imaging Camera", "cost": 18, "power_draw": 10, "science_value": 30},
+            {"id": "spectrometer", "name": "Infrared Mineral Spectrometer", "cost": 22, "power_draw": 12, "science_value": 35},
+            {"id": "radar-sounder", "name": "Subsurface Radar Sounder", "cost": 30, "power_draw": 18, "science_value": 45}
+          ]
+        }
+      },
+      "answer_key": {"target_destination": "mars", "budget_limit": 100},
+      "explanation": "Solar arrays work well at Mars's distance (~1.52 AU), freeing fictional budget for instruments and higher-bandwidth communications.",
+      "points": 100,
+      "source_name": "Celestia Educational Mission Budget Model",
+      "source_url": "https://www.nasa.gov/missions/"
+    },
+    {
+      "id": "ad-easy-1",
+      "game_id": "asteroid-discovery",
+      "difficulty": "easy",
+      "sequence_order": 1,
+      "prompt": "Based on NASA NeoWs criteria, a Near-Earth Object is labeled 'potentially hazardous' primarily when it combines a minimum orbit intersection distance of 0.05 AU or less with what brightness/size proxy?",
+      "payload": {
+        "options": [
+          {"id": "h_22", "label": "Absolute magnitude H <= 22.0 (roughly >= 140 m diameter)"},
+          {"id": "h_30", "label": "Absolute magnitude H >= 30.0 (tiny meteoroids)"},
+          {"id": "speed_100", "label": "Relative velocity above 100 km/s"},
+          {"id": "retrograde", "label": "Retrograde orbital inclination only"}
+        ],
+        "reference_note": "Official NASA CNEOS / NeoWs PHO definition — does not predict an impact."
+      },
+      "answer_key": {"correct_option": "h_22"},
+      "explanation": "NASA defines Potentially Hazardous Asteroids (PHAs) using MOID <= 0.05 AU and H <= 22.0. That classification flags objects worth tracking closely, not imminent impacts.",
+      "points": 50,
+      "source_name": "NASA CNEOS — NEO Basics",
+      "source_url": "https://cneos.jpl.nasa.gov/about/neo_groups.html"
+    },
+    {
+      "id": "ad-medium-1",
+      "game_id": "asteroid-discovery",
+      "difficulty": "medium",
+      "sequence_order": 1,
+      "prompt": "Which NASA mission collected a regolith sample from carbonaceous asteroid Bennu and returned it to Earth in September 2023?",
+      "payload": {
+        "options": [
+          {"id": "dawn", "label": "Dawn"},
+          {"id": "osiris-rex", "label": "OSIRIS-REx"},
+          {"id": "new-horizons", "label": "New Horizons"},
+          {"id": "juno", "label": "Juno"}
+        ]
+      },
+      "answer_key": {"correct_option": "osiris-rex"},
+      "explanation": "OSIRIS-REx sampled asteroid Bennu and delivered its return capsule to Earth in Utah on September 24, 2023.",
+      "points": 50,
+      "source_name": "NASA OSIRIS-REx Mission",
+      "source_url": "https://science.nasa.gov/mission/osiris-rex/"
+    },
+    {
+      "id": "dscr-easy-1",
+      "game_id": "deep-space-communication-rescue",
+      "difficulty": "easy",
+      "sequence_order": 1,
+      "prompt": "Select the highest-value telemetry packets to transmit during a 12-unit bandwidth window from Mars (educational delay ~12.7 min one-way at 1.52 AU).",
+      "payload": {
+        "scenario_id": "mars-dsn-window-1",
+        "bandwidth_limit": 12,
+        "one_way_light_time_minutes": 12.7,
+        "relay_window_seconds": 300,
+        "packets": [
+          {"id": "safe-mode-health", "label": "Spacecraft Fault & Health Diagnostics", "size": 3, "priority_score": 40, "critical": true},
+          {"id": "sample-cache-log", "label": "Sample Tube Seal Verification", "size": 4, "priority_score": 30, "critical": false},
+          {"id": "spectrometer-burst", "label": "Organic Chemistry Spectrum", "size": 5, "priority_score": 25, "critical": false},
+          {"id": "raw-panorama", "label": "Uncompressed Horizon Panorama", "size": 8, "priority_score": 15, "critical": false}
+        ]
+      },
+      "answer_key": {"bandwidth_limit": 12, "must_include": ["safe-mode-health"]},
+      "explanation": "Engineers always prioritize spacecraft health and fault telemetry before large raw media files when Deep Space Network bandwidth is constrained.",
+      "points": 100,
+      "source_name": "Celestia Educational DSN Abstraction",
+      "source_url": "https://www.nasa.gov/communicating-with-missions/dsn/"
+    },
+    {
+      "id": "ssmm-easy-1",
+      "game_id": "solar-system-mission-match",
+      "difficulty": "easy",
+      "sequence_order": 1,
+      "prompt": "Match each verified NASA mission to its primary destination.",
+      "payload": {
+        "pairs_left": [
+          {"id": "new-horizons", "label": "New Horizons"},
+          {"id": "dawn", "label": "Dawn"},
+          {"id": "cassini-huygens", "label": "Cassini-Huygens"},
+          {"id": "perseverance", "label": "Perseverance"}
+        ],
+        "pairs_right": [
+          {"id": "pluto", "label": "Pluto"},
+          {"id": "ceres", "label": "Ceres"},
+          {"id": "saturn", "label": "Saturn"},
+          {"id": "mars", "label": "Mars"}
+        ]
+      },
+      "answer_key": {
+        "matches": {
+          "new-horizons": "pluto",
+          "dawn": "ceres",
+          "cassini-huygens": "saturn",
+          "perseverance": "mars"
+        }
+      },
+      "explanation": "New Horizons flew past Pluto (2015), Dawn orbited Ceres (2015–2018), Cassini-Huygens studied Saturn (2004–2017), and Perseverance explores Jezero Crater on Mars (2021–present).",
+      "points": 100,
+      "source_name": "NASA Missions Directory",
+      "source_url": "https://www.nasa.gov/missions/"
+    },
+    {
+      "id": "ssmm-medium-1",
+      "game_id": "solar-system-mission-match",
+      "difficulty": "medium",
+      "sequence_order": 1,
+      "prompt": "Match each mission to its primary target world or region.",
+      "payload": {
+        "pairs_left": [
+          {"id": "messenger", "label": "MESSENGER"},
+          {"id": "parker-solar-probe", "label": "Parker Solar Probe"},
+          {"id": "juno", "label": "Juno"},
+          {"id": "europa-clipper", "label": "Europa Clipper"}
+        ],
+        "pairs_right": [
+          {"id": "mercury", "label": "Mercury"},
+          {"id": "sun", "label": "Sun"},
+          {"id": "jupiter", "label": "Jupiter"},
+          {"id": "europa", "label": "Jupiter / Europa"}
+        ]
+      },
+      "answer_key": {
+        "matches": {
+          "messenger": "mercury",
+          "parker-solar-probe": "sun",
+          "juno": "jupiter",
+          "europa-clipper": "europa"
+        }
+      },
+      "explanation": "MESSENGER orbited Mercury, Parker Solar Probe samples the Sun's corona, Juno studies Jupiter, and Europa Clipper is dedicated to Jupiter's ocean moon Europa.",
+      "points": 100,
+      "source_name": "NASA Missions Directory",
+      "source_url": "https://www.nasa.gov/missions/"
+    }
+  ]
+}

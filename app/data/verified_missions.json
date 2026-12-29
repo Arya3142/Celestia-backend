@@ -1,0 +1,519 @@
+[
+  {
+    "id": "apollo-11",
+    "name": "Apollo 11",
+    "agency": "NASA",
+    "status": "Past",
+    "mission_type": "Human spaceflight",
+    "launch_date": "1969-07-16",
+    "end_date": "1969-07-24",
+    "spacecraft": "Command Module Columbia & Lunar Module Eagle",
+    "description": "First crewed mission to land humans on the Moon and return them safely to Earth.",
+    "objectives": [
+      "Perform a crewed lunar landing and safe return.",
+      "Collect lunar rock and soil samples from the Sea of Tranquility.",
+      "Deploy scientific instruments including a passive seismometer."
+    ],
+    "achievements": [
+      "Neil Armstrong and Buzz Aldrin walked on the Moon on July 20, 1969.",
+      "Returned 21.55 kg of lunar samples to Earth."
+    ],
+    "image_url": null,
+    "source_name": "NASA Missions Directory",
+    "source_url": "https://www.nasa.gov/mission/apollo-11/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "moon", "destination_name": "Moon", "destination_kind": "moon", "is_primary": true}
+    ]
+  },
+  {
+    "id": "voyager-1",
+    "name": "Voyager 1",
+    "agency": "NASA",
+    "status": "Active",
+    "mission_type": "Deep-space missions",
+    "launch_date": "1977-09-05",
+    "end_date": null,
+    "spacecraft": "Voyager 1 probe",
+    "description": "Iconic outer-planet flyby mission that became the first human-made spacecraft to cross into interstellar space.",
+    "objectives": [
+      "Study Jupiter and Saturn and their moons during close flybys.",
+      "Explore the outer boundary of the Sun's heliosphere and interstellar medium."
+    ],
+    "achievements": [
+      "Captured detailed imagery of Jupiter's Great Red Spot and Saturn's rings.",
+      "Crossed the heliopause into interstellar space in August 2012."
+    ],
+    "image_url": null,
+    "source_name": "NASA Voyager Mission",
+    "source_url": "https://science.nasa.gov/mission/voyager/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "jupiter", "destination_name": "Jupiter", "destination_kind": "planet", "is_primary": true},
+      {"destination_id": "saturn", "destination_name": "Saturn", "destination_kind": "planet", "is_primary": false},
+      {"destination_id": "interstellar", "destination_name": "Interstellar Space", "destination_kind": "region", "is_primary": false}
+    ]
+  },
+  {
+    "id": "voyager-2",
+    "name": "Voyager 2",
+    "agency": "NASA",
+    "status": "Active",
+    "mission_type": "Deep-space missions",
+    "launch_date": "1977-08-20",
+    "end_date": null,
+    "spacecraft": "Voyager 2 probe",
+    "description": "The only spacecraft to have flown past all four giant outer planets: Jupiter, Saturn, Uranus, and Neptune.",
+    "objectives": [
+      "Execute the Grand Tour of the four outer giant planets.",
+      "Measure plasma and magnetic fields beyond the heliosphere."
+    ],
+    "achievements": [
+      "Completed flybys of Jupiter (1979), Saturn (1981), Uranus (1986), and Neptune (1989).",
+      "Entered interstellar space in November 2018."
+    ],
+    "image_url": null,
+    "source_name": "NASA Voyager Mission",
+    "source_url": "https://science.nasa.gov/mission/voyager/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "jupiter", "destination_name": "Jupiter", "destination_kind": "planet", "is_primary": true},
+      {"destination_id": "saturn", "destination_name": "Saturn", "destination_kind": "planet", "is_primary": false},
+      {"destination_id": "uranus", "destination_name": "Uranus", "destination_kind": "planet", "is_primary": false},
+      {"destination_id": "neptune", "destination_name": "Neptune", "destination_kind": "planet", "is_primary": false}
+    ]
+  },
+  {
+    "id": "hubble-space-telescope",
+    "name": "Hubble Space Telescope",
+    "agency": "NASA / ESA",
+    "status": "Active",
+    "mission_type": "Space telescopes",
+    "launch_date": "1990-04-24",
+    "end_date": null,
+    "spacecraft": "Hubble Space Telescope (2.4 m optical/UV observatory)",
+    "description": "Flagship orbital observatory delivering crisp ultraviolet, visible, and near-infrared astronomy for more than three decades.",
+    "objectives": [
+      "Measure the expansion rate of the universe.",
+      "Observe distant galaxies, nebulae, and exoplanet atmospheres."
+    ],
+    "achievements": [
+      "Produced the Hubble Ultra Deep Field.",
+      "Helped refine the age of the universe to approximately 13.8 billion years."
+    ],
+    "image_url": null,
+    "source_name": "NASA Hubble Mission",
+    "source_url": "https://science.nasa.gov/mission/hubble/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "earth", "destination_name": "Earth", "destination_kind": "planet", "is_primary": true}
+    ]
+  },
+  {
+    "id": "cassini-huygens",
+    "name": "Cassini-Huygens",
+    "agency": "NASA / ESA / ASI",
+    "status": "Past",
+    "mission_type": "Planetary exploration",
+    "launch_date": "1997-10-15",
+    "end_date": "2017-09-15",
+    "spacecraft": "Cassini orbiter & Huygens Titan probe",
+    "description": "Transformative 13-year orbital investigation of Saturn, its rings, magnetosphere, Titan, and ocean moon Enceladus.",
+    "objectives": [
+      "Map Saturn's rings, atmosphere, and magnetic field.",
+      "Deploy the Huygens lander onto Titan's surface."
+    ],
+    "achievements": [
+      "Huygens landed on Titan in January 2005.",
+      "Discovered icy plumes erupting from a subsurface ocean on Enceladus."
+    ],
+    "image_url": null,
+    "source_name": "NASA Cassini Mission",
+    "source_url": "https://science.nasa.gov/mission/cassini/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "saturn", "destination_name": "Saturn", "destination_kind": "planet", "is_primary": true}
+    ]
+  },
+  {
+    "id": "messenger",
+    "name": "MESSENGER",
+    "agency": "NASA",
+    "status": "Past",
+    "mission_type": "Planetary exploration",
+    "launch_date": "2004-08-03",
+    "end_date": "2015-04-30",
+    "spacecraft": "MESSENGER orbiter",
+    "description": "First spacecraft to orbit Mercury, revealing its geochemical composition, magnetic field, and shadowed polar ice deposits.",
+    "objectives": [
+      "Investigate Mercury's high density and core structure.",
+      "Map the entire planet globally from orbit."
+    ],
+    "achievements": [
+      "Completed over 4,000 orbits of Mercury.",
+      "Confirmed evidence for water ice inside permanently shadowed polar craters."
+    ],
+    "image_url": null,
+    "source_name": "NASA MESSENGER Mission",
+    "source_url": "https://science.nasa.gov/mission/messenger/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "mercury", "destination_name": "Mercury", "destination_kind": "planet", "is_primary": true}
+    ]
+  },
+  {
+    "id": "new-horizons",
+    "name": "New Horizons",
+    "agency": "NASA",
+    "status": "Active",
+    "mission_type": "Deep-space missions",
+    "launch_date": "2006-01-19",
+    "end_date": null,
+    "spacecraft": "New Horizons probe",
+    "description": "First mission to explore Pluto and its moons, followed by a flyby of the Kuiper Belt object Arrokoth.",
+    "objectives": [
+      "Characterize the geology, composition, and atmosphere of Pluto and Charon.",
+      "Explore additional Kuiper Belt objects."
+    ],
+    "achievements": [
+      "Flew past Pluto on July 14, 2015.",
+      "Completed the flyby of 486958 Arrokoth on January 1, 2019."
+    ],
+    "image_url": null,
+    "source_name": "NASA New Horizons Mission",
+    "source_url": "https://science.nasa.gov/mission/new-horizons/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "pluto", "destination_name": "Pluto", "destination_kind": "dwarf_planet", "is_primary": true},
+      {"destination_id": "kuiper-belt", "destination_name": "Kuiper Belt", "destination_kind": "region", "is_primary": false}
+    ]
+  },
+  {
+    "id": "dawn",
+    "name": "Dawn",
+    "agency": "NASA",
+    "status": "Past",
+    "mission_type": "Asteroids",
+    "launch_date": "2007-09-27",
+    "end_date": "2018-11-01",
+    "spacecraft": "Dawn ion-propulsion orbiter",
+    "description": "First spacecraft to orbit two extraterrestrial bodies — the protoplanet Vesta and dwarf planet Ceres in the main asteroid belt.",
+    "objectives": [
+      "Compare rocky Vesta with icy Ceres to study early solar system formation.",
+      "Demonstrate long-duration solar-electric ion propulsion."
+    ],
+    "achievements": [
+      "Orbited Vesta from 2011 to 2012.",
+      "Entered orbit around dwarf planet Ceres in March 2015."
+    ],
+    "image_url": null,
+    "source_name": "NASA Dawn Mission",
+    "source_url": "https://science.nasa.gov/mission/dawn/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "ceres", "destination_name": "Ceres", "destination_kind": "dwarf_planet", "is_primary": true}
+    ]
+  },
+  {
+    "id": "juno",
+    "name": "Juno",
+    "agency": "NASA",
+    "status": "Active",
+    "mission_type": "Planetary exploration",
+    "launch_date": "2011-08-05",
+    "end_date": null,
+    "spacecraft": "Juno solar-powered polar orbiter",
+    "description": "Investigates Jupiter's interior structure, deep atmosphere, powerful magnetosphere, and major Galilean moons.",
+    "objectives": [
+      "Determine Jupiter's water abundance and core composition.",
+      "Map gravitational and magnetic fields from polar orbit."
+    ],
+    "achievements": [
+      "Entered Jupiter orbit on July 4, 2016.",
+      "Executed close flybys of Ganymede, Europa, and Io."
+    ],
+    "image_url": null,
+    "source_name": "NASA Juno Mission",
+    "source_url": "https://science.nasa.gov/mission/juno/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "jupiter", "destination_name": "Jupiter", "destination_kind": "planet", "is_primary": true}
+    ]
+  },
+  {
+    "id": "curiosity",
+    "name": "Curiosity (Mars Science Laboratory)",
+    "agency": "NASA",
+    "status": "Active",
+    "mission_type": "Rovers and landers",
+    "launch_date": "2011-11-26",
+    "end_date": null,
+    "spacecraft": "Curiosity rover",
+    "description": "Nuclear-powered rover exploring Gale Crater and Mount Sharp to evaluate Mars' past habitability.",
+    "objectives": [
+      "Determine whether Mars ever supported microbial life.",
+      "Study geology, mineralogy, and surface radiation."
+    ],
+    "achievements": [
+      "Landed in Gale Crater on August 6, 2012.",
+      "Found ancient streambeds, clay minerals, and organic molecules."
+    ],
+    "image_url": null,
+    "source_name": "NASA Curiosity Mission",
+    "source_url": "https://science.nasa.gov/mission/msl-curiosity/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "mars", "destination_name": "Mars", "destination_kind": "planet", "is_primary": true}
+    ]
+  },
+  {
+    "id": "osiris-rex",
+    "name": "OSIRIS-REx",
+    "agency": "NASA",
+    "status": "Active",
+    "mission_type": "Asteroids",
+    "launch_date": "2016-09-08",
+    "end_date": null,
+    "spacecraft": "OSIRIS-REx / OSIRIS-APEX spacecraft",
+    "description": "First U.S. mission to collect a sample from an asteroid (Bennu) and return it to Earth; now continuing to asteroid Apophis.",
+    "objectives": [
+      "Map asteroid Bennu and return pristine carbonaceous regolith to Earth.",
+      "Proceed on an extended mission (OSIRIS-APEX) toward Apophis."
+    ],
+    "achievements": [
+      "Delivered sample capsule from Bennu to Utah on September 24, 2023."
+    ],
+    "image_url": null,
+    "source_name": "NASA OSIRIS-REx Mission",
+    "source_url": "https://science.nasa.gov/mission/osiris-rex/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "bennu", "destination_name": "Asteroid Bennu", "destination_kind": "asteroid", "is_primary": true},
+      {"destination_id": "apophis", "destination_name": "Asteroid Apophis", "destination_kind": "asteroid", "is_primary": false}
+    ]
+  },
+  {
+    "id": "parker-solar-probe",
+    "name": "Parker Solar Probe",
+    "agency": "NASA",
+    "status": "Active",
+    "mission_type": "Heliophysics",
+    "launch_date": "2018-08-12",
+    "end_date": null,
+    "spacecraft": "Parker Solar Probe",
+    "description": "Humanity's fastest spacecraft, flying repeatedly through the Sun's outer corona to study solar wind heating and energetic particles.",
+    "objectives": [
+      "Trace the flow of energy heating the solar corona.",
+      "Investigate the acceleration of the solar wind."
+    ],
+    "achievements": [
+      "Became the first spacecraft to enter the Sun's corona in 2021.",
+      "Completed record close solar perihelion passes using Venus gravity assists."
+    ],
+    "image_url": null,
+    "source_name": "NASA Parker Solar Probe Mission",
+    "source_url": "https://science.nasa.gov/mission/parker-solar-probe/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "sun", "destination_name": "Sun", "destination_kind": "star", "is_primary": true},
+      {"destination_id": "venus", "destination_name": "Venus", "destination_kind": "planet", "is_primary": false}
+    ]
+  },
+  {
+    "id": "perseverance",
+    "name": "Perseverance (Mars 2020)",
+    "agency": "NASA",
+    "status": "Active",
+    "mission_type": "Mars exploration",
+    "launch_date": "2020-07-30",
+    "end_date": null,
+    "spacecraft": "Perseverance rover & Ingenuity helicopter",
+    "description": "Astrobiology rover exploring Jezero Crater, caching core rock samples and demonstrating oxygen production on Mars.",
+    "objectives": [
+      "Search for signs of ancient microbial life in Jezero Crater.",
+      "Collect and seal rock cores for potential future return to Earth.",
+      "Test MOXIE atmospheric oxygen production."
+    ],
+    "achievements": [
+      "Landed in Jezero Crater on February 18, 2021.",
+      "Supported 72 powered flights of the Ingenuity Mars Helicopter.",
+      "Generated breathable oxygen from Martian CO2 via MOXIE."
+    ],
+    "image_url": null,
+    "source_name": "NASA Perseverance Mission",
+    "source_url": "https://science.nasa.gov/mission/mars-2020-perseverance/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "mars", "destination_name": "Mars", "destination_kind": "planet", "is_primary": true}
+    ]
+  },
+  {
+    "id": "james-webb-space-telescope",
+    "name": "James Webb Space Telescope",
+    "agency": "NASA / ESA / CSA",
+    "status": "Active",
+    "mission_type": "Astrophysics",
+    "launch_date": "2021-12-25",
+    "end_date": null,
+    "spacecraft": "JWST 6.5 m infrared observatory at Sun-Earth L2",
+    "description": "Premier infrared space observatory studying the earliest galaxies, star-forming nurseries, and exoplanet atmospheres.",
+    "objectives": [
+      "Observe light from the first galaxies formed after the Big Bang.",
+      "Characterize exoplanet atmospheres using infrared spectroscopy."
+    ],
+    "achievements": [
+      "Operating in halo orbit at Sun-Earth Lagrange point L2.",
+      "Delivered the deepest infrared views of the early universe."
+    ],
+    "image_url": null,
+    "source_name": "NASA James Webb Space Telescope",
+    "source_url": "https://science.nasa.gov/mission/webb/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "earth", "destination_name": "Earth", "destination_kind": "planet", "is_primary": true}
+    ]
+  },
+  {
+    "id": "artemis-1",
+    "name": "Artemis I",
+    "agency": "NASA",
+    "status": "Past",
+    "mission_type": "Lunar exploration",
+    "launch_date": "2022-11-16",
+    "end_date": "2022-12-11",
+    "spacecraft": "Orion spacecraft & Space Launch System",
+    "description": "Uncrewed integrated flight test of NASA's SLS rocket and Orion spacecraft around the Moon, paving the way for Artemis crewed missions.",
+    "objectives": [
+      "Validate Orion's heat shield during high-speed lunar return reentry.",
+      "Demonstrate SLS ascent and deep-space navigation systems."
+    ],
+    "achievements": [
+      "Traveled beyond the Moon in distant retrograde orbit before splashing down safely."
+    ],
+    "image_url": null,
+    "source_name": "NASA Artemis Program",
+    "source_url": "https://www.nasa.gov/mission/artemis-i/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "moon", "destination_name": "Moon", "destination_kind": "moon", "is_primary": true}
+    ]
+  },
+  {
+    "id": "europa-clipper",
+    "name": "Europa Clipper",
+    "agency": "NASA",
+    "status": "Active",
+    "mission_type": "Planetary exploration",
+    "launch_date": "2024-10-14",
+    "end_date": null,
+    "spacecraft": "Europa Clipper spacecraft",
+    "description": "Dedicated mission en route to Jupiter to conduct dozens of close flybys of Europa and assess its subsurface ocean habitability.",
+    "objectives": [
+      "Measure the thickness of Europa's icy shell and characterize its subsurface ocean.",
+      "Analyze surface chemistry and search for water plumes."
+    ],
+    "achievements": [
+      "Successfully launched aboard a Falcon Heavy in October 2024."
+    ],
+    "image_url": null,
+    "source_name": "NASA Europa Clipper Mission",
+    "source_url": "https://science.nasa.gov/mission/europa-clipper/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "jupiter", "destination_name": "Jupiter", "destination_kind": "planet", "is_primary": true},
+      {"destination_id": "mars", "destination_name": "Mars", "destination_kind": "planet", "is_primary": false}
+    ]
+  },
+  {
+    "id": "dscovr-epic",
+    "name": "DSCOVR (EPIC Earth Observatory)",
+    "agency": "NOAA / NASA",
+    "status": "Active",
+    "mission_type": "Earth observation",
+    "launch_date": "2015-02-11",
+    "end_date": null,
+    "spacecraft": "DSCOVR satellite at Sun-Earth L1",
+    "description": "Monitors solar wind space weather while NASA's EPIC camera captures full-disk natural-color imagery of the sunlit Earth.",
+    "objectives": [
+      "Provide early solar-wind alerts for space weather forecasting.",
+      "Observe global cloud height, ozone, aerosols, and vegetation."
+    ],
+    "achievements": [
+      "Supplies continuous public sunlit-Earth imagery via the NASA EPIC API."
+    ],
+    "image_url": null,
+    "source_name": "NASA EPIC Mission",
+    "source_url": "https://epic.gsfc.nasa.gov/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "earth", "destination_name": "Earth", "destination_kind": "planet", "is_primary": true}
+    ]
+  },
+  {
+    "id": "rosetta",
+    "name": "Rosetta (with NASA Instruments)",
+    "agency": "ESA / NASA",
+    "status": "Past",
+    "mission_type": "Comets",
+    "launch_date": "2004-03-02",
+    "end_date": "2016-09-30",
+    "spacecraft": "Rosetta orbiter & Philae lander",
+    "description": "Historic mission that orbited comet 67P/Churyumov-Gerasimenko and deployed the Philae lander, carrying NASA-contributed science instruments.",
+    "objectives": [
+      "Track a comet's evolving coma and jets as it approaches the Sun.",
+      "Analyze isotopic composition of cometary ice and dust."
+    ],
+    "achievements": [
+      "First spacecraft to orbit a comet and accompany it past perihelion."
+    ],
+    "image_url": null,
+    "source_name": "NASA Solar System Exploration — Rosetta",
+    "source_url": "https://science.nasa.gov/mission/rosetta/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "comet-67p", "destination_name": "Comet 67P", "destination_kind": "comet", "is_primary": true}
+    ]
+  },
+  {
+    "id": "dragonfly",
+    "name": "Dragonfly",
+    "agency": "NASA",
+    "status": "Future",
+    "mission_type": "Planetary exploration",
+    "launch_date": null,
+    "end_date": null,
+    "spacecraft": "Dragonfly rotorcraft lander",
+    "description": "Planned nuclear-powered octocopter designed to fly across diverse dune and crater terrains on Saturn's moon Titan to study prebiotic chemistry.",
+    "objectives": [
+      "Sample organic-rich surface materials across multiple Titan sites.",
+      "Investigate Titan's atmospheric and seismic conditions."
+    ],
+    "achievements": [],
+    "image_url": null,
+    "source_name": "NASA Dragonfly Mission",
+    "source_url": "https://science.nasa.gov/mission/dragonfly/",
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-29T00:00:00Z",
+    "destinations": [
+      {"destination_id": "saturn", "destination_name": "Saturn", "destination_kind": "planet", "is_primary": true}
+    ]
+  }
+]
